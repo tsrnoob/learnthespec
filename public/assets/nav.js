@@ -4,6 +4,8 @@
   'use strict';
 
   var ARTICLES = [
+    { d: "29 NOV", u: "/articles/which-quantisation-to-download-november-2026/", t: "Which Quantisation to Download, November 2026",
+      s: "Which quantisation to download, November 2026: GGUF quantisation types and bits per weight from IQ1_S at 1.56 to Q6_K at 6.5625, and what a smaller file costs in quality, memory and speed. Unsloth's ten Inkling 2 Mini files from 7.76 GB to 22.87 GB with mean KL divergence and same-top-token agreement, 98.0% at UD-Q4_K_XL and 89.4% at UD-IQ1_S. Nari Labs NariQ trellis quantisation of Qwen3.8-27B at 3, 2.5 and 2 bits per weight against BF16 on DeepSWE v1.1, Terminal-Bench 2.1, AIME, MGSM and RealWorldQA. Tokens per second by quantisation on the Ryzen AI Max+ 395 and Radeon AI Pro R9700S at llama.cpp build b12826, KV cache and vision projector memory, and context that fits a 24 GB card.", c: "8 SOURCES" },
     { d: "25 NOV", u: "/articles/output-speed-compared-november-2026/", t: "Output Speed, Compared, November 2026",
       s: "Output speed compared, November 2026: time per task in minutes, time to first answer token and tokens per second on Artificial Analysis Intelligence Index v5.0.2 for Claude Fable 5.2, GPT-6.2 Astra and Sol, Gemini 4 Neon, Carbon, Hydrogen and Argon, Claude Opus 5.5 and Sonnet 5.5, Kimi K3.1 Pro and Muse Wonder. Reasoning effort levels low to max, what one level below max saves, fast mode and Ultrafast pricing at OpenAI and Anthropic, and the fastest and slowest rows on the board.", c: "8 SOURCES" },
     { d: "25 NOV", u: "/articles/context-windows-compared-november-2026/", t: "Context Windows, Compared Honestly, November 2026",
