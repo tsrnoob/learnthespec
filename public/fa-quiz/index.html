@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FA Term Quiz</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, playful but tidy
+   IDEA a lesson path through the term map; each stop is one branch of the map, coloured by its ring
+   PICTURE the winding path of round lesson stones with mastery rings
+   COLOUR white ground, ink navy, ring colours: cash green, financial orange, equity purple, map blue
+   TYPE Nunito 900 display + Nunito text
+   LAYOUT one centred 620px column: header stats, path, then lesson screen replaces it full height */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121519);--ink:light-dark(#1d2633,#e8ecf1);--mut:light-dark(#6b7684,#9aa5b3);--line:light-dark(#e3e7ec,#2a3038);--card:light-dark(#ffffff,#1a1f25);--ok:#2e9e5b;--okbg:light-dark(#e3f6ea,#173323);--bad:#d64545;--badbg:light-dark(#fde8e8,#3a1d1d);--blue:#2463a8;--g:#2e9e5b;--o:#e08a1e;--p:#7b5aa6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 6px}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
+.stats{display:flex;gap:14px;font-weight:800;white-space:nowrap}
+.stats span{display:flex;align-items:center;gap:5px}
+.sub{color:var(--mut);margin:4px 0 14px}
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:8px}
+.btn{border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--card);padding:12px 14px;font-weight:800;text-align:left}
+.btn:active{transform:translateY(2px);border-bottom-width:3px}
+.btn small{display:block;font-weight:600;color:var(--mut)}
+.btn[disabled]{opacity:.45;cursor:default}
+.path{position:relative;padding-block:10px 40px}
+.node{display:flex;align-items:center;gap:14px;margin:14px 0}
+.stone{flex:none;width:74px;height:74px;border-radius:50%;border:none;position:relative;background:none;padding:0}
+.stone svg{width:74px;height:74px;display:block}
+.stone b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:900}
+.nt{font-weight:800;font-size:17px;line-height:1.2}
+.nt small{display:block;font-weight:600;color:var(--mut);font-size:14px}
+.nt i{font-style:normal;font-size:13px;font-weight:800}
+.foot{color:var(--mut);font-size:13px;padding-bottom:30px}
+.foot button{background:none;border:none;color:var(--mut);text-decoration:underline;padding:0;font-size:13px}
+/* lesson */
+#lesson{height:100%;display:flex;flex-direction:column}
+.lbar{display:flex;align-items:center;gap:12px;padding-block:16px 8px;padding-top:max(16px,env(safe-area-inset-top,0px))}
+.x{border:none;background:none;font-size:26px;line-height:1;color:var(--mut);padding:4px}
+.prog{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .3s}
+.hearts{font-weight:900;color:var(--bad);white-space:nowrap}
+.qa{flex:1;overflow-y:auto;padding-block:10px 20px}
+.kind{font-size:14px;font-weight:800;color:var(--mut);margin:6px 0}
+.q{font-size:22px;font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;background:var(--card);padding:13px 14px;font-weight:700;font-size:17px;text-align:left;display:flex;gap:12px;align-items:center}
+.opt kbd{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font:800 13px Nunito,sans-serif;color:var(--mut)}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card))}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.gone{opacity:.25;pointer-events:none}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mgrid .opts{gap:10px}
+.mgrid .opt{font-size:15px;min-height:60px}
+.slot{min-height:56px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);padding:8px 12px;font-weight:700}
+.chip.used{visibility:hidden}
+.bar{border-top:2px solid var(--line);padding-block:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.bar.ok{background:var(--okbg);border-color:transparent}
+.bar.bad{background:var(--badbg);border-color:transparent}
+.fb{display:none;margin-bottom:10px}
+.bar.ok .fb,.bar.bad .fb{display:block}
+.fb b{font-size:19px;font-weight:900}
+.bar.ok .fb b{color:var(--ok)}.bar.bad .fb b{color:var(--bad)}
+.fb p{margin:4px 0 0}
+.go{width:100%;border:none;border-radius:16px;padding:14px;font-weight:900;font-size:17px;color:#fff;background:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 70%,#000)}
+.go[disabled]{background:var(--line);color:var(--mut);box-shadow:none;cursor:default}
+.bar.bad .go{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 70%,#000)}
+.end{text-align:center;padding-block:40px}
+.end h2{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:10px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.tile{border:2px solid var(--line);border-radius:14px;padding:10px}
+.tile b{display:block;font-size:24px;font-weight:900}
+.tile small{color:var(--mut);font-weight:700}
+@media(max-width:420px){.q{font-size:20px}.stone,.stone svg{width:64px;height:64px}}
+</style>
+</head>
+<body>
+
+<div id="home" class="wrap">
+  <div class="top"><h1>FA Term Quiz</h1><div class="stats"><span id="xp">0 XP</span><span id="days">0 days</span></div></div>
+  <p class="sub">The term map as short questions. One tap or one quick sum each, 10 questions a lesson. Wrong ones come back until you get them.</p>
+  <div class="quick">
+    <button class="btn" id="mix">Mixed review<small>15 from every branch</small></button>
+    <button class="btn" id="mis">My mistakes<small id="misn">none yet</small></button>
+  </div>
+  <div class="path" id="path"></div>
+  <p class="foot">Covers Units 1 to 6 of the term map. Progress is saved in this browser only. <button id="reset">Reset progress</button></p>
+</div>
+
+<div id="lesson" class="wrap" hidden>
+  <div class="lbar"><button class="x" id="quit" aria-label="Leave lesson">×</button><div class="prog"><i id="pg"></i></div><div class="hearts" id="hp">♥ 5</div></div>
+  <div class="qa" id="qa"></div>
+  <div class="bar" id="bar"><div class="fb" id="fb"></div><button class="go" id="go" disabled>Check</button></div>
+</div>
+
+<script>
+{
+const M=(q,a,o,e)=>({t:'mc',q,a,o:[a,...o],e});
+const TF=(q,a,e)=>({t:'tf',q,a:a?'True':'False',o:['True','False'],e});
+const OR=(q,o,e)=>({t:'or',q,o,e});
+const MA=(q,p,e)=>({t:'ma',q,p,e});
+
+const L=[
+{id:'A',title:'Flow terms',sub:'Cash, expenditure, expense, cost',c:'var(--g)',qs:[
+M('Money leaves the bank account today. Which term?','cash outflow',['expenditure','expense'],'Cash outflow = money actually leaves (ring ①).'),
+M('Goods arrive with an invoice. We pay next month. Today it is an …','expenditure',['cash outflow','expense'],'Expenditure = we acquire goods and owe for them, paid or not.'),
+M('Raw material is used up in production. That is an …','expense',['expenditure','cash outflow'],'Expense = value used up in the period; equity goes down.'),
+M('An expense that serves the company\'s own products is a …','cost',['loss','receipt'],'Cost = consumption due to providing goods and services (cost accounting).'),
+M('We sell goods on credit. Customer pays next month. Today?','receipts + income',['cash inflow + income','receipts only'],'Delivered goods = receipts; value realised = income. No cash yet.'),
+M('Depreciation of a machine is …','expense only',['expenditure + expense','cash outflow + expense'],'Nothing is acquired and no cash moves. Only value is used up.'),
+M('We take a bank loan of 95,000. Which terms?','cash inflow only',['cash inflow + income','receipts + cash inflow'],'Loans (taken, granted, repaid) are always cash only.'),
+M('We grant a loan of 1,111 to someone (we lend it out).','cash outflow only',['cash inflow only','expense only'],'Granting a loan = our money leaves.'),
+M('We pay an invoice for goods delivered last period.','cash outflow only',['cash outflow + expenditure','expenditure only'],'The goods were acquired last period, so only the cash moves now.'),
+M('Cash purchase of raw materials, used at once.','outflow + expenditure + expense',['outflow + expenditure','expenditure + expense'],'Cash leaves, goods are acquired and used up, all in this period.'),
+TF('Receipts and income always happen together.',false,'Sale at book value = receipts, no income. Production for stock = income, no receipts.'),
+M('Production of finished goods for stock is …','income only',['receipts + income','nothing'],'A realised increase in value without any delivery.'),
+M('Which pair changes ring ② (financial assets)?','expenditure / receipts',['expense / income','cost / performance'],'Ring ② = cash + receivables − debts.'),
+M('Income − expenses = …','profit',['payment balance','financial balance'],'Pair 3 balance = profit (net income or loss).'),
+M('Cash inflow − cash outflow = …','payment balance',['profit','operating result'],'Pair 1 balance.'),
+M('Performance − costs = …','operating result',['profit','financial balance'],'Pair 4 balance (cost accounting).'),
+M('A donation: expense, but no cost. Which group?','non-operating expense',['basic costs','additional costs'],'Not due to providing goods and services.'),
+M('Imputed rent for an own hall: cost, but no expense. Which group?','additional costs',['basic costs','non-operating expense'],'Additional costs have no expense behind them.'),
+M('Cash equivalents turn into cash within … days.','90',['30','365'],'E.g. fixed-term deposits.'),
+MA('Match each term to what happens.',[['cash outflow','money leaves'],['expenditure','goods acquired'],['expense','value used up'],['cost','used up for own products']],'Four steps of one purchase.')]},
+
+{id:'B',title:'Why and for whom',sub:'Roles, fields, readers',c:'var(--blue)',qs:[
+M('Roles of accounting: valuation, stewardship and …','contracting',['management','information'],'Exactly three roles. "Management role" is the trap.'),
+M('Owners judge how the managers did (looking back). Role?','stewardship',['valuation','contracting'],'Ex post, holding managers accountable.'),
+M('An investor looks at future prospects. Role?','valuation',['stewardship','contracting'],'Ex ante use.'),
+M('A bonus is tied to profit. Role?','contracting',['valuation','stewardship'],'Contracts are written in accounting numbers.'),
+M('Financial accounting is for readers … the company.','outside',['inside','above'],'External accounting.'),
+M('Investment planning belongs to … accounting.','management',['financial','tax'],'Budgetary accounting = investment + financial planning, internal.'),
+TF('The auditor is an addressee of the financial statements.',false,'The auditor checks the statements for the addressees.'),
+M('Spreading profits so earnings look constant.','income smoothing',['big bath','real effects'],'A form of earnings management.'),
+M('A new CEO reports a huge loss in year one.','big bath',['income smoothing','real effects'],'The loss gets blamed on the predecessor.'),
+M('Cutting R&D (research and development) to lift this year\'s profit.','real effects',['income smoothing','big bath'],'Changes the business itself ("plastic surgery").'),
+M('Earnings management is …','legal (within the rules)',['always fraud','forbidden by HGB'],'Not illegal, but a slippery slope to fraud.'),
+M('Financial planning works with which pair?','cash inflow / outflow',['income / expenses','performance / costs'],'Solvency is a question of cash.'),
+M('Financial accounting works with which pair?','income / expenses',['cash inflow / outflow','receipts / expenditure'],'Success of the period = value.'),
+M('Suppliers and employees mostly watch …','financial stability',['profitability','share price'],'Their income is fixed by contract.'),
+M('Shareholders mostly watch …','profitability',['financial stability','tax burden'],'They get the residual income.'),
+M('Cost accounting: cost type, cost centre and cost …','unit',['group','account'],'Three parts.')]},
+
+{id:'C',title:'Balance sheet items',sub:'Assets, equity, debt',c:'var(--p)',qs:[
+M('The left side of the balance sheet holds the …','assets',['equity','debt'],'Left = asset side = debit side.'),
+M('Assets = equity + …','debt',['profit','income'],'Both sides always have the same total.'),
+M('Equity = assets − …','debt',['income','fixed assets'],'Equity is what is left for the owners.'),
+M('A machine is a … asset.','fixed',['current','financial'],'Serves longer than one year.'),
+M('Raw materials the factory needs all the time are … assets.','current',['fixed','intangible'],'They are used up fast.'),
+M('A patent is an … asset.','intangible',['tangible','current'],'A right without a body.'),
+M('PPE = property, plant and …','equipment',['entity','expenses'],'Land, buildings, machines, tools.'),
+M('Customers still owe us money:','trade receivables',['trade payables','provisions'],'A right to payment, current asset.'),
+M('We still owe a supplier:','trade payables',['trade receivables','deferred income'],'An obligation to pay, current liability.'),
+M('A debt whose amount or date is not yet sure:','provision',['other liability','deferred charge'],'Sits on the liabilities side, debt capital.'),
+M('Rent for next month, paid now:','deferred charges',['deferred income','other liabilities'],'Cash now, expense next period.'),
+M('Deferred charges are on the … side.','asset',['liabilities','equity'],'Although "charges" sounds like an expense.'),
+M('Cash received now for next period\'s income:','deferred income',['other assets','deferred charges'],'A liability: we still owe the service.'),
+M('Interest for this month, paid next month, amount known:','other liabilities',['provisions','deferred income'],'Amount and date sure → other liability.'),
+M('VAT we paid on purchases (pre-tax) is an …','asset',['expense','liability'],'A receivable against the tax office.'),
+M('Who provides equity capital?','owner',['creditor','customer'],'Debt capital comes from creditors.'),
+M('A customer who bought on credit is a …','debtor',['creditor','owner'],'He owes us money.'),
+TF('A net loss increases debt.',false,'A loss lowers equity; debt stays the same.')]},
+
+{id:'D',title:'P&L and profit lines',sub:'From revenues to net profit',c:'var(--p)',qs:[
+OR('Put the profit lines in order, top to bottom.',['revenues','gross profit','EBITDA','EBIT','EBT','net profit'],'Each step removes one more kind of expense.'),
+M('Revenues 100, cost of sales 60. Gross profit?','40',['160','60'],'Gross profit = revenues − cost of sales.'),
+M('EBIT 50, depreciation and amortization 10. EBITDA?','60',['40','50'],'EBITDA = EBIT + D&A (added back).'),
+M('EBIT 40, financial result −5. EBT?','35',['45','40'],'EBT = EBIT ± financial result.'),
+M('EBT 30, income taxes 9. Net profit?','21',['39','30'],'Net profit = EBT − income taxes.'),
+M('EBT 200, financial result +20, D&A 10. EBITDA?','190',['170','210'],'Up to EBIT: 200 − 20 = 180. Then + 10.'),
+M('Higher depreciation does NOT change …','EBITDA',['EBIT','net profit'],'EBITDA is before depreciation.'),
+M('Higher interest expense does NOT change …','EBIT',['EBT','net profit'],'EBIT is before interest.'),
+M('The "T" in EBIT stands for …','taxes',['turnover','total'],'Earnings before interest and taxes.'),
+M('Amortization = depreciation of … assets.','intangible',['current','financial'],'The "A" in EBITDA.'),
+M('The top line is …','revenues',['net profit','EBIT'],'Revenues = sales.'),
+M('The bottom line is …','net profit',['revenues','EBT'],'= net income = net result.'),
+M('Expenses grouped by type (materials, personnel) = … method.','total cost',['cost of sales','gross profit'],'Grouped by what was consumed.'),
+M('Which method shows the line "gross profit"?','cost of sales',['total cost','both'],'Grouped by function.'),
+M('Total cost method ratios divide by …','operating performance',['revenues','gross profit'],'Revenues ± change in stock.'),
+M('Expense accounts increase on the … side.','debit',['credit','either'],'Like an equity decrease.'),
+TF('Income and profit mean the same thing.',false,'Income = gain of one transaction. Profit = total income > total expenses.'),
+M('Operating result in the earnings split = EBIT in the … sense.','broader',['narrow','net'],'BMW: 18,482.')]},
+
+{id:'E',title:'The statements',sub:'Photo and films',c:'var(--o)',qs:[
+M('The balance sheet shows one …','date',['period','year'],'The "photo".'),
+M('Which is a period calculation?','P&L',['balance sheet','inventory'],'P&L, cash flows, SoCE cover a period.'),
+TF('The balance sheet is a period calculation.',false,'Always the wrong option.'),
+M('IFRS consolidated statements have how many components?','5',['7','4'],'SFP, P&L + OCI, SoCE, cash flows, notes.'),
+TF('The management report is part of the financial statements.',false,'An extra document.'),
+M('Statement of financial position = …','balance sheet',['income statement','cash flow statement'],'IFRS name.'),
+M('Buying a machine goes into cash flow section …','investing',['operating','financing'],'[2] buying or selling assets.'),
+M('Taking a bank loan goes into cash flow section …','financing',['investing','operating'],'[3] loans and owners.'),
+M('Free cash flow = operating + …','investing',['financing','net profit'],'[1] + [2].'),
+M('Total comprehensive income = profit or loss + …','OCI',['dividends','equity'],'Other comprehensive income.'),
+TF('Dividends are part of total comprehensive income.',false,'Owner transactions stay out of TCI.'),
+M('OCI exists under …','IFRS only',['HGB only','both'],'HGB has no OCI.'),
+M('Figures per business unit:','segment reporting',['notes','management report'],'Revenues, EBIT, profit per segment.')]},
+
+{id:'F',title:'The rules',sub:'HGB, GoB, IFRS, principles',c:'var(--blue)',qs:[
+M('Rules decide recognition, disclosure and …','valuation',['taxation','audit'],'If/when, where, how much.'),
+M('Binding, but defined in no law:','GoB',['HGB','IFRS'],'An undefined legal term.'),
+M('National German commercial law = HGB + …','GoB',['IFRS','US-GAAP'],'Not IFRS, not US-GAAP.'),
+M('IFRS are issued by the …','IASB',['SEC','BaFin'],'International Accounting Standards Board.'),
+M('Shares OR bonds traded on an organized market:','capital market oriented',['listed','capital company'],'Listed needs shares.'),
+M('Only shares traded on an organized market:','listed',['capital market oriented','consolidated'],'Every listed company is capital market oriented.'),
+TF('Every capital market oriented company is listed.',false,'Bonds only → oriented but not listed.'),
+M('Individual financial statement in Germany: always …','HGB',['IFRS','US-GAAP'],'Basis for profit distribution.'),
+M('Consolidated statement of a capital market oriented parent:','IFRS',['HGB','either'],'EU IAS Regulation.'),
+M('Gains only once sold:','realization principle',['imparity principle','going concern'],'Confirmed by an act of turnover.'),
+M('Losses as soon as they arise:','imparity principle',['realization principle','consistency'],'Gains and losses treated unequally.'),
+M('Prudence is put into practice by realization and …','imparity',['consistency','completeness'],'The two prudence principles.'),
+M('Assume the company continues:','going concern',['consistency','completeness'],'Otherwise liquidation values.'),
+M('Value each item on its own, no netting:','single-asset valuation',['consistency','neutrality'],'Complementary principle.'),
+M('Same methods as last year:','consistency',['going concern','prudence'],'Formal and material consistency.'),
+M('Which is NOT a complementary principle?','imparity',['going concern','consistency'],'Imparity is an accruals principle.'),
+M('A lawyer with 12 million € revenue. Merchant?','no',['yes'],'Liberal professions are never merchants.'),
+M('A GmbH with tiny revenue. Must it keep books?','yes',['no'],'Merchant by legal form, no exemption.'),
+M('Sole merchant exemption: revenue ≤ 600,000 € and profit ≤ …','60,000 €',['100,000 €','6,000 €'],'Both, two years in a row (course figures).'),
+OR('Order the annual closing process of an AG.',['preparation','audit','fixing','disclosure'],'Then the general assembly decides on profit distribution.')]},
+
+{id:'G',title:'Bookkeeping basics',sub:'Debit, credit, four types',c:'var(--g)',qs:[
+M('Debit is the … side of a T-account.','left',['right'],'Dr = debit = Soll = left.'),
+M('Asset accounts increase on the …','debit side',['credit side'],'Assets grow on the outer left.'),
+M('Equity and debt accounts increase on the …','credit side',['debit side'],'Capital grows on the outer right.'),
+M('Income accounts increase on the …','credit side',['debit side'],'Like an equity increase.'),
+M('Owner takes cash privately. Private account side?','debit',['credit'],'Withdrawal = debit, equity goes down.'),
+M('No posting without a …','voucher',['journal','balance'],'The proof document.'),
+M('All journal entries listed by date:','journal',['general ledger','chart of accounts'],'Also called day book.'),
+M('All accounts of the company together:','general ledger',['journal','inventory'],'Permanent and temporary accounts.'),
+M('Buy raw materials for cash. Type?','asset swap',['extension','shortening'],'Both changes on the asset side.'),
+M('Buy a machine on credit. Type?','balance sheet extension',['asset swap','liabilities swap'],'Assets up, debt up.'),
+M('Pay a supplier invoice in cash. Type?','balance sheet shortening',['asset swap','liabilities swap'],'Cash down, payables down.'),
+M('A trade payable is turned into a bank loan. Type?','liabilities swap',['extension','asset swap'],'Both changes on the right side.'),
+M('Material consumed in production. Type?','balance sheet shortening',['asset swap','liabilities swap'],'Asset down, equity down.'),
+M('Can an asset swap change the profit?','never',['sometimes','always'],'It does not touch the liabilities side.'),
+M('Rental income received in the bank: profit-…','affecting',['neutral'],'An income account is involved.'),
+M('Owner pays in capital: profit-…','neutral',['affecting'],'Owner transactions are never income.'),
+M('The balance is named after the … side.','larger',['smaller'],'And written on the smaller side.'),
+M('Expense and income accounts are … accounts.','temporary',['permanent'],'They start each year at 0.'),
+M('Father of double-entry bookkeeping:','Pacioli',['Leffson','Grottel'],'1494.'),
+M('Counting, weighing, measuring at the reporting date:','stocktaking',['inventory','voucher'],'The act (Inventur).'),
+M('The list of all assets and liabilities with type, quantity, value:','inventory',['stocktaking','journal'],'Inventar. The balance sheet is its short form.')]},
+
+{id:'H',title:'Year-end and VAT',sub:'Adjusting entries, closing, VAT',c:'var(--g)',qs:[
+OR('Order the five adjusting entries.',['stocktaking','depreciation','value adjustment','deferrals','provisions'],'Always in this order on the slides.'),
+M('Machine 18,000, 5 years, linear. Depreciation per year?','3,600',['1,800','3,000'],'18,000 / 5.'),
+M('Same machine, per month?','300',['3,600','360'],'3,600 / 12.'),
+M('The same amount every period:','linear',['degressive','bipolar'],'Straight-line depreciation.'),
+M('A current asset is now worth less than its book value:','value adjustment',['depreciation','provision'],'Depreciation is for fixed assets.'),
+M('Value adjustment follows the strict … value principle.','lowest',['highest','fair'],'Show the lower value.'),
+M('Forming a provision. Type?','liabilities swap',['extension','shortening'],'Equity down, provisions up.'),
+M('Paying a provision later at exactly its amount: profit-…','neutral',['affecting'],'Neutral balance sheet shortening.'),
+M('If there is a profit, the P&L account balance stands on the …','debit side',['credit side'],'Then closed to the credit side of equity.'),
+M('Which accounts get an opening balance?','permanent',['temporary','private'],'Only balance sheet accounts.'),
+M('Do withdrawals and investments go through the P&L account?','never',['always','sometimes'],'They go via the capital account to equity.'),
+M('Equity end 120, start 100, investments 10, withdrawals 5. Profit?','15',['20','25'],'120 − 100 − 10 + 5.'),
+M('Net 100, VAT 20 %. Gross?','120',['80','100'],'Gross = net × 1.2.'),
+M('Gross 240, VAT 20 %. Net?','200',['192','288'],'Net = gross / 1.2.'),
+M('VAT on sales 200, pre-tax on purchases 140. Pay the tax office?','60',['340','200'],'Payment burden = VAT − pre-tax.'),
+M('Pre-tax 300, VAT 200. The company has a …','receivable',['liability','loss'],'The tax office refunds 100.'),
+M('Who finally bears VAT?','final consumer',['company','supplier'],'An excise duty.'),
+M('At VAT closing, the pre-tax balance moves to the …','VAT account',['pre-tax account','bank'],'Never the other way round.'),
+M('Consumption of own raw materials: VAT?','none',['20 %','19 %'],'No delivery to an outside party.')]},
+
+{id:'I',title:'Can it pay?',sub:'F/S analysis I: liquidity ratios',c:'var(--o)',qs:[
+M('Equity / total capital =','equity ratio',['debt ratio','debt gearing'],'Creditworthiness.'),
+M('Total liabilities / equity =','debt gearing',['equity ratio','debt ratio'],'Debt ratio divides by total capital.'),
+M('Equity 40, total capital 100. Equity ratio?','40 %',['60 %','67 %'],'40 / 100.'),
+M('Current assets / current liabilities =','current ratio',['quick ratio','cash ratio'],'Liquidity of the 3rd degree.'),
+M('The quick ratio leaves out …','inventories',['cash','receivables'],'Stock is slow to turn into cash.'),
+OR('Order from smallest to largest.',['cash ratio','quick ratio','current ratio'],'The numerator grows each step.'),
+M('Current ratio below … % threatens the company\'s existence.','100',['50','200'],'Rule of thumb.'),
+M('The golden balance sheet rule uses …','fixed assets',['non-current assets','current assets'],'Not non-current assets: the classic trap.'),
+M('Fixed assets / total assets =','fixed asset intensity',['asset structure','equity ratio'],'Intensity divides by total assets.'),
+M('Current assets / non-current assets is which kind of relative figure?','other metric',['breakdown figure','index figure'],'A breakdown figure has the whole below the line.'),
+M('Net debt / free cash flow =','dynamic gearing',['static gearing','current ratio'],'Years needed to repay.'),
+M('Net debt 50, free cash flow 10. Years to repay?','5',['500','0.2'],'50 / 10.'),
+M('Dynamic gearing above … means danger of insolvency.','10',['1','100'],'Course rule.'),
+M('Static liquidity looks at a …','point of time',['period of time'],'Balance sheet ratios.')]},
+
+{id:'J',title:'Does it earn enough?',sub:'F/S analysis II: margins and returns',c:'var(--o)',qs:[
+M('Net profit / revenues =','profit margin',['EBIT margin','RoE'],'= return on sales.'),
+M('EBIT / revenues =','EBIT margin',['RoI','gross margin'],'Operating profit margin.'),
+M('Net profit / equity =','RoE',['RoA','RoI'],'Return on equity.'),
+M('EBIT / total capital =','RoI',['RoE','RoA'],'Return on investment. Not net profit!'),
+M('Net profit / total assets =','RoA',['RoI','RoE'],'Return on assets.'),
+M('RoE = profit margin × …','equity turnover',['capital turnover','EBIT margin'],'Shareholder system.'),
+M('RoI = EBIT margin × …','capital turnover',['equity turnover','profit margin'],'Investor system.'),
+M('Net profit 10, equity 50. RoE?','20 %',['5 %','50 %'],'10 / 50.'),
+M('EBIT 12, total capital 100. RoI?','12 %',['8 %','1.2 %'],'12 / 100.'),
+M('Revenues 200, total capital 100. Capital turnover?','2 times',['2 %','50 %'],'Turnover is a multiple, not a %.'),
+M('EBIT margin 10 %, capital turnover 2. RoI?','20 %',['12 %','5 %'],'10 % × 2.'),
+M('Days customers take to pay:','DSO',['DIO','DPO'],'Days sales outstanding.'),
+M('Inventory turnover uses … in the formula.','cost of sales',['revenues','net profit'],'Inventories are carried at cost.'),
+M('Less equity, same profit → RoE …','rises',['falls','stays'],'The leverage effect.'),
+M('Which is more meaningful, because profits fluctuate?','EBIT margin',['profit margin'],'Course wording.'),
+M('Return to shareholder divides by the … year-end share price.','prior',['current','average'],'(new − old + dividend) / old.')]},
+
+{id:'K',title:'Look-alike words',sub:'Same word, different thing',c:'var(--blue)',qs:[
+M('Stocktaking is the act. Inventory is the …','list',['stock','count'],'Inventories = the stock itself.'),
+M('"Total liabilities" in the U3 ratios means …','debt only',['equity + debt','current debt only'],'Including provisions.'),
+M('"Liabilities side" in U5 means …','equity + debt',['debt only','assets'],'The whole right side.'),
+M('The journal is also called the …','day book',['ledger','inventory'],'All entries by date.'),
+M('Deferred revenue = …','deferred income',['deferred charges','other assets'],'Same thing.'),
+M('Input tax = …','pre-tax',['VAT payable','excise duty'],'Vorsteuer.'),
+M('Equity = net …','assets',['income','debt'],'Assets − liabilities.'),
+M('"Receipts" in U1 means …','value of goods delivered',['a paper proof','cash received'],'A paper proof is a voucher.'),
+M('Profit = total income > total …','expenses',['costs','receipts'],'Income ≠ profit.'),
+MA('Match the synonyms.',[['net profit','bottom line'],['revenues','top line'],['debt capital','outside capital'],['capital company','corporation']],'The questions swap these freely.')]}
+];
+
+const KEY='faquiz1';
+let S={xp:0,days:[],m:{},mis:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=[];L.forEach(l=>l.qs.forEach((q,i)=>all.push({k:l.id+i,q,l})));
+const find=k=>all.find(x=>x.k===k);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+function ring(p,c){const r=31,C=2*Math.PI*r;return `<svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="${p>0?c:'none'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 37 37)"/><circle cx="37" cy="37" r="25" fill="${c}"/></svg>`}
+function home(){
+  $('lesson').hidden=true;$('home').hidden=false;
+  $('xp').textContent=S.xp+' XP';$('days').textContent=S.days.length+(S.days.length===1?' day':' days');
+  $('misn').textContent=S.mis.length?S.mis.length+' to fix':'none yet';$('mis').disabled=!S.mis.length;
+  const W=$('path').clientWidth||560;
+  $('path').innerHTML=L.map((l,i)=>{const n=l.qs.filter((q,j)=>S.m[l.id+j]).length,p=n/l.qs.length;
+    const off=Math.round((Math.sin(i*0.9)*0.5+0.5)*Math.max(0,W-300));
+    return `<div class="node" style="margin-left:${off}px"><button class="stone" data-l="${i}" aria-label="Start ${l.title}">${ring(p,l.c)}<b>${p===1?'★':i+1}</b></button><div class="nt">${l.title}<small>${l.sub}</small><i style="color:${l.c}">${n} of ${l.qs.length} mastered</i></div></div>`}).join('');
+  $('path').querySelectorAll('.stone').forEach(b=>b.onclick=()=>{const l=L[+b.dataset.l];const ks=l.qs.map((q,j)=>l.id+j);const fresh=shuf(ks.filter(k=>!S.m[k])),old=shuf(ks.filter(k=>S.m[k]));start([...fresh,...old].slice(0,10),l.title)});
+}
+let R;
+function start(keys,title){R={queue:keys.slice(),total:keys.length,done:0,hp:5,right:0,tries:0,xp:0,title,t0:Date.now(),miss:new Set()};$('home').hidden=true;$('lesson').hidden=false;next()}
+function bar(){$('pg').style.width=(R.done/R.total*100)+'%';$('hp').textContent='♥ '+R.hp}
+function next(){
+  bar();const b=$('bar');b.className='bar';$('fb').innerHTML='';
+  if(!R.queue.length||R.hp<=0)return end();
+  const it=find(R.queue[0]),q=it.q,qa=$('qa');R.cur=it;R.pick=null;
+  const go=$('go');go.textContent='Check';go.disabled=true;
+  const kind={mc:'Choose the answer',tf:'True or false?',or:'Tap in the right order',ma:'Tap the matching pairs'}[q.t];
+  qa.innerHTML=`<div class="kind" style="color:${it.l.c}">${it.l.title} · ${kind}</div><p class="q"></p><div id="body"></div>`;
+  qa.querySelector('.q').textContent=q.q;const body=$('body');
+  if(q.t==='mc'||q.t==='tf'){
+    const opts=q.t==='tf'?q.o:shuf(q.o);
+    body.innerHTML='<div class="opts">'+opts.map((o,i)=>`<button class="opt" data-v="${i}"><kbd>${i+1}</kbd><span></span></button>`).join('')+'</div>';
+    body.querySelectorAll('.opt').forEach((el,i)=>{el.querySelector('span').textContent=opts[i];el.onclick=()=>{if(R.locked)return;body.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');R.pick=opts[i];go.disabled=false}});
+    R.check=()=>{const ok=R.pick===q.a;body.querySelectorAll('.opt').forEach((el,i)=>{if(opts[i]===q.a)el.classList.add('good');else if(el.classList.contains('sel'))el.classList.add('wrong')});return ok};
+  }else if(q.t==='or'){
+    const pool=shuf(q.o.map((w,i)=>i));R.seq=[];
+    body.innerHTML='<div class="slot" id="slot"></div><div class="chips" id="chips"></div>';
+    const draw=()=>{$('slot').innerHTML='';R.seq.forEach((ix,p)=>{const c=document.createElement('button');c.className='chip';c.textContent=q.o[ix];c.onclick=()=>{if(R.locked)return;R.seq.splice(p,1);draw()};$('slot').appendChild(c)});
+      $('chips').innerHTML='';pool.forEach(ix=>{const c=document.createElement('button');c.className='chip'+(R.seq.includes(ix)?' used':'');c.textContent=q.o[ix];c.onclick=()=>{if(R.locked||R.seq.includes(ix))return;R.seq.push(ix);draw()};$('chips').appendChild(c)});
+      go.disabled=R.seq.length!==q.o.length};
+    draw();R.check=()=>R.seq.every((ix,p)=>ix===p);
+  }else{
+    const left=shuf(q.p.map((p,i)=>i)),right=shuf(q.p.map((p,i)=>i));let sel=null,left_n=q.p.length;R.mmiss=false;
+    body.innerHTML='<div class="mgrid"><div class="opts" id="ml"></div><div class="opts" id="mr"></div></div>';
+    const mk=(arr,side)=>arr.forEach(ix=>{const c=document.createElement('button');c.className='opt';c.textContent=q.p[ix][side];c.dataset.ix=ix;c.dataset.s=side;
+      c.onclick=()=>{if(sel&&sel.dataset.s===String(side)){sel.classList.remove('sel');sel=null}
+        if(!sel){sel=c;c.classList.add('sel');return}
+        if(sel.dataset.ix===c.dataset.ix){[sel,c].forEach(x=>{x.classList.remove('sel');x.classList.add('good');setTimeout(()=>x.classList.add('gone'),250)});sel=null;if(--left_n===0){go.disabled=false;go.textContent='Continue';R.check=()=>!R.mmiss;go.click()}}
+        else{R.mmiss=true;const a=sel;[a,c].forEach(x=>x.classList.add('wrong'));setTimeout(()=>[a,c].forEach(x=>x.classList.remove('wrong','sel')),450);sel=null}};
+      $(side?'mr':'ml').appendChild(c)});
+    mk(left,0);mk(right,1);
+  }
+  R.locked=false;
+}
+$('go').onclick=()=>{
+  const b=$('bar');
+  if(R.locked){R.queue.shift();if(R.lastOk)R.done++;else R.queue.push(R.cur.k);next();return}
+  const ok=R.check();R.locked=true;R.lastOk=ok;R.tries++;const k=R.cur.k,q=R.cur.q;
+  if(ok){R.right++;R.xp+=R.miss.has(k)?5:10;S.m[k]=1;S.mis=S.mis.filter(x=>x!==k)}
+  else{R.hp--;R.miss.add(k);if(!S.mis.includes(k))S.mis.push(k)}
+  save();bar();
+  b.className='bar '+(ok?'ok':'bad');
+  const ans=q.t==='or'?q.o.join(' → '):q.t==='ma'?'':q.a;
+  $('fb').innerHTML=`<b>${ok?'Correct!':'Not quite'}</b><p class="a"></p><p class="e"></p>`;
+  $('fb').querySelector('.a').textContent=ok||!ans?'':'Answer: '+ans;
+  $('fb').querySelector('.e').textContent=q.e;
+  $('go').textContent=ok?'Continue':'Got it';$('go').disabled=false;
+};
+function end(){
+  const won=R.hp>0;if(won){S.xp+=R.xp;if(!S.days.includes(today()))S.days.push(today());save()}
+  const acc=R.tries?Math.round(R.right/R.tries*100):0,min=Math.max(1,Math.round((Date.now()-R.t0)/60000));
+  $('bar').className='bar';$('fb').innerHTML='';$('pg').style.width=won?'100%':$('pg').style.width;
+  $('qa').innerHTML=`<div class="end">${ring(won?1:0.3,won?'var(--ok)':'var(--bad)')}<h2>${won?'Lesson done':'Out of hearts'}</h2><p class="sub">${won?R.title:'The ones you missed are saved in My mistakes. Try again.'}</p><div class="tiles"><div class="tile"><b>+${won?R.xp:0}</b><small>XP</small></div><div class="tile"><b>${acc} %</b><small>first try right</small></div><div class="tile"><b>${min}</b><small>min</small></div></div></div>`;
+  $('qa').querySelector('svg').style.cssText='width:110px;height:110px';
+  const go=$('go');go.textContent='Back to the path';go.disabled=false;R.locked=false;go.onclick=()=>{go.onclick=goHandler;home()};
+}
+const goHandler=$('go').onclick;
+$('quit').onclick=home;
+$('mix').onclick=()=>start(shuf(all.map(x=>x.k)).slice(0,15),'Mixed review');
+$('mis').onclick=()=>S.mis.length&&start(shuf(S.mis).slice(0,15),'My mistakes');
+$('reset').onclick=e=>{const b=e.target;if(b.dataset.c){S={xp:0,days:[],m:{},mis:[]};save();delete b.dataset.c;b.textContent='Reset progress';home()}else{b.dataset.c=1;b.textContent='Tap again to erase all progress'}};
+document.addEventListener('keydown',e=>{if($('lesson').hidden)return;const n=+e.key;if(n>=1&&n<=4){const o=document.querySelectorAll('#body > .opts .opt')[n-1];if(o)o.click()}if(e.key==='Enter'&&!$('go').disabled)$('go').click()});
+window.addEventListener('resize',()=>{if(!$('home').hidden)home()});
+home();
+}
+</script>
+</body>
+</html>

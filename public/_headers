@@ -1,2 +1,5 @@
 /osslt/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/fa-quiz/*
+  X-Robots-Tag: noindex, nofollow, noarchive
