@@ -95,7 +95,8 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:90
     <button class="btn" id="mis">My mistakes<small id="misn">none yet</small></button>
   </div>
   <div class="path" id="path"></div>
-  <p class="foot">Covers Units 1 to 6 of the term map. Progress is saved in this browser only. <button id="reset">Reset progress</button></p>
+  <p class="foot">Covers Units 1 to 6 of the term map. Progress is saved in this browser; lesson results are also sent to Claude once this device has the sync code. <span id="syncst"></span> <button id="sync">Sync code</button> · <button id="reset">Reset progress</button></p>
+  <form id="syncf" hidden style="margin:-14px 0 24px;display:flex;gap:8px"><input id="synck" type="password" autocomplete="off" placeholder="Sync code" style="flex:1;font:16px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)"><button class="btn" style="padding:10px 14px">Save</button></form>
 </div>
 
 <div id="lesson" class="wrap" hidden>
@@ -320,7 +321,9 @@ M('Profit = total income > total …','expenses',['costs','receipts'],'Income �
 MA('Match the synonyms.',[['net profit','bottom line'],['revenues','top line'],['debt capital','outside capital'],['capital company','corporation']],'The questions swap these freely.')]}
 ];
 
-const KEY='faquiz1';
+const KEY='faquiz1',SK='faquizSync',QK='faquizQueue';
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S={xp:0,days:[],m:{},mis:[]};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -342,7 +345,7 @@ function home(){
   $('path').querySelectorAll('.stone').forEach(b=>b.onclick=()=>{const l=L[+b.dataset.l];const ks=l.qs.map((q,j)=>l.id+j);const fresh=shuf(ks.filter(k=>!S.m[k])),old=shuf(ks.filter(k=>S.m[k]));start([...fresh,...old].slice(0,10),l.title)});
 }
 let R;
-function start(keys,title){R={queue:keys.slice(),total:keys.length,done:0,hp:5,right:0,tries:0,xp:0,title,t0:Date.now(),miss:new Set()};$('home').hidden=true;$('lesson').hidden=false;next()}
+function start(keys,title){R={log:[],lesson:title,queue:keys.slice(),total:keys.length,done:0,hp:5,right:0,tries:0,xp:0,title,t0:Date.now(),miss:new Set()};$('home').hidden=true;$('lesson').hidden=false;next()}
 function bar(){$('pg').style.width=(R.done/R.total*100)+'%';$('hp').textContent='♥ '+R.hp}
 function next(){
   bar();const b=$('bar');b.className='bar';$('fb').innerHTML='';
@@ -381,6 +384,8 @@ $('go').onclick=()=>{
   const b=$('bar');
   if(R.locked){R.queue.shift();if(R.lastOk)R.done++;else R.queue.push(R.cur.k);next();return}
   const ok=R.check();R.locked=true;R.lastOk=ok;R.tries++;const k=R.cur.k,q=R.cur.q;
+  const picked=q.t==='or'?R.seq.map(i=>q.o[i]).join(' → '):q.t==='ma'?(ok?'all pairs':'mismatched a pair'):R.pick;
+  R.log.push({id:k,branch:R.cur.l.title,type:q.t,question:q.q,correct:q.t==='or'?q.o.join(' → '):q.t==='ma'?q.p.map(x=>x.join(' = ')).join('; '):q.a,picked,ok,retry:R.miss.has(k)&&ok});
   if(ok){R.right++;R.xp+=R.miss.has(k)?5:10;S.m[k]=1;S.mis=S.mis.filter(x=>x!==k)}
   else{R.hp--;R.miss.add(k);if(!S.mis.includes(k))S.mis.push(k)}
   save();bar();
@@ -392,7 +397,8 @@ $('go').onclick=()=>{
   $('go').textContent=ok?'Continue':'Got it';$('go').disabled=false;
 };
 function end(){
-  const won=R.hp>0;if(won){S.xp+=R.xp;if(!S.days.includes(today()))S.days.push(today());save()}
+  const won=R.hp>0;
+  send({lesson:R.title,finished:won,hearts_left:R.hp,answers:R.tries,first_try_right:R.right,minutes:Math.round((Date.now()-R.t0)/6000)/10,started:new Date(R.t0).toISOString(),local_time:new Date().toString(),log:R.log});if(won){S.xp+=R.xp;if(!S.days.includes(today()))S.days.push(today());save()}
   const acc=R.tries?Math.round(R.right/R.tries*100):0,min=Math.max(1,Math.round((Date.now()-R.t0)/60000));
   $('bar').className='bar';$('fb').innerHTML='';$('pg').style.width=won?'100%':$('pg').style.width;
   $('qa').innerHTML=`<div class="end">${ring(won?1:0.3,won?'var(--ok)':'var(--bad)')}<h2>${won?'Lesson done':'Out of hearts'}</h2><p class="sub">${won?R.title:'The ones you missed are saved in My mistakes. Try again.'}</p><div class="tiles"><div class="tile"><b>+${won?R.xp:0}</b><small>XP</small></div><div class="tile"><b>${acc} %</b><small>first try right</small></div><div class="tile"><b>${min}</b><small>min</small></div></div></div>`;
@@ -400,7 +406,22 @@ function end(){
   const go=$('go');go.textContent='Back to the path';go.disabled=false;R.locked=false;go.onclick=()=>{go.onclick=goHandler;home()};
 }
 const goHandler=$('go').onclick;
-$('quit').onclick=home;
+$('quit').onclick=()=>{if(R&&R.log.length)send({lesson:R.title,finished:false,quit_early:true,hearts_left:R.hp,answers:R.tries,first_try_right:R.right,minutes:Math.round((Date.now()-R.t0)/6000)/10,started:new Date(R.t0).toISOString(),local_time:new Date().toString(),log:R.log});R=null;home()};
+function syncStatus(t){$('syncst').textContent=t||(lsGet(SK,'')?'Sync on.':'Sync off.')}
+async function flush(){
+  const key=lsGet(SK,'');let q=lsGet(QK,[]);if(!key||!q.length)return syncStatus();
+  while(q.length){
+    try{const r=await fetch('/api/quiz-result',{method:'POST',headers:{'content-type':'application/json','x-quiz-key':key},body:JSON.stringify(q[0])});
+      if(r.status===401){syncStatus('Sync code wrong.');return}
+      if(!r.ok)throw 0;q.shift();lsSet(QK,q)}
+    catch(e){syncStatus('Sync waiting ('+q.length+' unsent).');return}
+  }
+  syncStatus('Sync on, all sent.');
+}
+function send(rep){const q=lsGet(QK,[]);q.push(rep);lsSet(QK,q.slice(-200));flush()}
+$('sync').onclick=()=>{const f=$('syncf');f.hidden=!f.hidden;f.style.display=f.hidden?'none':'flex';if(!f.hidden)$('synck').focus()};
+$('syncf').onsubmit=e=>{e.preventDefault();lsSet(SK,$('synck').value.trim());$('synck').value='';$('syncf').hidden=true;$('syncf').style.display='none';flush()};
+$('syncf').style.display='none';flush();
 $('mix').onclick=()=>start(shuf(all.map(x=>x.k)).slice(0,15),'Mixed review');
 $('mis').onclick=()=>S.mis.length&&start(shuf(S.mis).slice(0,15),'My mistakes');
 $('reset').onclick=e=>{const b=e.target;if(b.dataset.c){S={xp:0,days:[],m:{},mis:[]};save();delete b.dataset.c;b.textContent='Reset progress';home()}else{b.dataset.c=1;b.textContent='Tap again to erase all progress'}};

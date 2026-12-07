@@ -89,6 +89,47 @@ async function subscribe(request, env) {
   return json({ ok: false, message: 'Something went wrong. Try again shortly.' }, 502);
 }
 
+// Private study quiz at /fa-quiz/. Each finished (or abandoned) lesson is posted here
+// and written as one JSON file into a PRIVATE GitHub repo, so Claude can read the
+// mistakes later. Kept out of this public repo on purpose: results are personal, and
+// a commit here would redeploy the site.
+// Needs two Worker secrets: QUIZ_KEY (the sync code typed once in the quiz) and
+// GITHUB_TOKEN (fine-grained token, Contents read+write on QUIZ_REPO only).
+const QUIZ_REPO = 'tsrnoob/fa-quiz-data';
+
+async function quizResult(request, env) {
+  if (!env.QUIZ_KEY || !env.GITHUB_TOKEN) return json({ ok: false, message: 'Quiz sync is not configured.' }, 500);
+  if (request.headers.get('x-quiz-key') !== env.QUIZ_KEY) return json({ ok: false, message: 'Wrong sync code.' }, 401);
+
+  const raw = await request.text();
+  if (raw.length > 200000) return json({ ok: false, message: 'Too large.' }, 413);
+  let report;
+  try { report = JSON.parse(raw); } catch { return json({ ok: false, message: 'Bad JSON.' }, 400); }
+
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10);
+  const stamp = now.toISOString().slice(11, 19).replace(/:/g, '');
+  const lesson = String(report.lesson || 'lesson').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+  const path = `results/${day}/${stamp}-${lesson}-${crypto.randomUUID().slice(0, 6)}.json`;
+  const body = JSON.stringify({ received: now.toISOString(), ...report }, null, 2);
+  const bytes = new TextEncoder().encode(body);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+
+  const res = await fetch(`https://api.github.com/repos/${QUIZ_REPO}/contents/${path}`, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'learnthespec-quiz',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ message: `Quiz result ${day} ${lesson}`, content: btoa(bin) }),
+  });
+  if (res.status === 201) return json({ ok: true }, 200);
+  return json({ ok: false, message: `GitHub said ${res.status}.` }, 502);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -97,6 +138,12 @@ export default {
         return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
       }
       return subscribe(request, env);
+    }
+    if (url.pathname === '/api/quiz-result') {
+      if (request.method !== 'POST') {
+        return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
+      }
+      return quizResult(request, env);
     }
     return env.ASSETS.fetch(request);
   },
