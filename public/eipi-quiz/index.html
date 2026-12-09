@@ -58,6 +58,15 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:90
 .prog{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .3s}
 .hearts{font-weight:900;color:var(--bad);white-space:nowrap}
+.nav{flex:none;width:40px;height:40px;border:2px solid var(--line);border-bottom-width:4px;border-radius:13px;background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0}
+.nav svg{width:20px;height:20px;display:block}
+.nav:active{transform:translateY(1px);border-bottom-width:3px}
+.nav[disabled]{opacity:.35;cursor:default;transform:none;border-bottom-width:4px}
+.lbar{gap:9px}
+.rnote{display:inline-block;font-size:13px;font-weight:800;color:var(--mut);background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:10px;padding:5px 10px;margin:2px 0 6px}
+.rev [inert]{pointer-events:none;user-select:none;-webkit-user-select:none}
+.rev .keys,.rev .hint{display:none}
+#rgo{background:var(--blue);box-shadow:0 4px 0 color-mix(in srgb,var(--blue) 70%,#000)}
 .qa{flex:1;overflow-y:auto;padding-block:8px 18px}
 .kind{font-size:14px;font-weight:800;margin:4px 0}
 .q{font-size:20px;font-weight:800;line-height:1.3;margin:0 0 14px;text-wrap:pretty}
@@ -134,9 +143,11 @@ pre.code{margin:0 0 14px;background:var(--code);border:2px solid var(--line);bor
 </div>
 
 <div id="lesson" class="wrap" hidden>
-  <div class="lbar"><button class="x" id="quit" aria-label="Leave lesson">×</button><div class="prog"><i id="pg"></i></div><div class="hearts" id="hp">♥ 5</div></div>
+  <div class="lbar"><button class="x" id="quit" aria-label="Leave lesson">×</button><button class="nav" id="prev" aria-label="Previous question" title="Previous question" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="prog"><i id="pg"></i></div><button class="nav" id="nxt" aria-label="Next question" title="Next question" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="hearts" id="hp">♥ 5</div></div>
   <div class="qa" id="qa"></div>
+  <div class="qa rev" id="rev" hidden></div>
   <div class="bar" id="bar"><div class="fb" id="fb"></div><button class="go" id="go" disabled>Check</button></div>
+  <div class="bar" id="rbar" hidden><div class="fb" id="rfb"></div><button class="go" id="rgo">Back to current question</button></div>
 </div>
 
 <script>
@@ -180,7 +191,7 @@ window.__selfTest=()=>all.filter(x=>!judge(x.q,canon(x.q))||(x.q.t==='ty'&&!x.q.
 
 function ring(p,c){const r=31,C=2*Math.PI*r;return `<svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="${p>0?c:'none'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 37 37)"/><circle cx="37" cy="37" r="25" fill="${c}"/></svg>`}
 function home(){
-  $('lesson').hidden=true;$('home').hidden=false;
+  $('lesson').hidden=true;$('home').hidden=false;roff();
   $('xp').textContent=S.xp+' XP';$('days').textContent=S.days.length+(S.days.length===1?' day':' days');
   $('misn').textContent=S.mis.length?S.mis.length+' to fix':'none yet';$('mis').disabled=!S.mis.length;
   const ty=all.filter(x=>x.q.t==='ty');$('hardn').textContent=ty.filter(x=>S.m[x.k]).length+' of '+ty.length+' mastered';
@@ -191,7 +202,39 @@ function home(){
   $('path').querySelectorAll('.stone').forEach(b=>b.onclick=()=>{const l=L[+b.dataset.l];const ks=l.qs.map((q,j)=>l.id+j);const fresh=ks.filter(k=>!S.m[k]),old=shuf(ks.filter(k=>S.m[k]));start([...fresh,...old].slice(0,10),l.title)});
 }
 let R;
-function start(keys,title){R={queue:keys.slice(),total:keys.length,done:0,hp:5,right:0,tries:0,xp:0,title,t0:Date.now(),miss:new Set()};$('home').hidden=true;$('lesson').hidden=false;$('go').onclick=goHandler;next()}
+/* Looking back: the arrows next to the progress bar page through the questions already
+   answered in this round, with the answer given and the explanation. Each one is a frozen
+   copy taken at the moment of checking; it is shown in #rev/#rbar while the live question
+   stays untouched (only hidden) in #qa/#bar, so nothing typed or picked there is lost. */
+let RP=-1; /* -1 = live question, otherwise an index into R.hist */
+const rtop=()=>R&&R.hist?R.hist.length-(R.locked?1:0):0; /* while feedback is up, the last copy is the live screen itself */
+function snap(ok){
+  const q=R.cur.q,c=$('qa').cloneNode(true),src=$('qa').querySelectorAll('input');
+  c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  c.querySelectorAll('input').forEach((e,i)=>e.setAttribute('value',src[i].value));
+  if(q.t==='ma'){const g=c.querySelector('.mgrid');g.innerHTML=q.p.map(()=>'<div class="opt good"></div><div class="opt good"></div>').join('');g.querySelectorAll('.opt').forEach((e,i)=>e.textContent=q.p[i>>1][i&1])}
+  R.hist.push({h:c.innerHTML,f:$('fb').innerHTML,ok});
+}
+function roff(){RP=-1;$('qa').hidden=false;$('bar').hidden=false;$('rev').hidden=true;$('rbar').hidden=true}
+function rshow(p){
+  const top=rtop(),was=RP;RP=p<0||p>=top?-1:p;const live=RP<0;
+  $('qa').hidden=!live;$('bar').hidden=!live;$('rev').hidden=live;$('rbar').hidden=live;
+  if(!live){const h=R.hist[RP],ended=!R.locked&&(!R.queue.length||R.hp<=0);
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    $('rev').innerHTML='<div class="rnote">Earlier question '+(RP+1)+' of '+top+' · view only</div><div inert>'+h.h+'</div>';$('rev').scrollTop=0;
+    $('rbar').className='bar '+(h.ok?'ok':'bad');$('rfb').innerHTML=h.f;
+    $('rgo').textContent=ended?'Back to the result':'Back to current question';
+  }else if(was>=0){const i=$('ans');if(i&&!R.locked&&!('ontouchstart' in window))i.focus()}
+  $('prev').disabled=!(live?top>0:RP>0);$('nxt').disabled=live;
+}
+function rkey(e){
+  if(RP>=0){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();rshow(-1)}else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='ArrowRight')$('nxt').click();return true}
+  if(e.key==='ArrowLeft'&&e.target.tagName!=='INPUT'&&!$('prev').disabled){$('prev').click();return true}
+  return false}
+$('prev').onclick=()=>rshow(RP<0?rtop()-1:RP-1);
+$('nxt').onclick=()=>rshow(RP+1);
+$('rgo').onclick=()=>rshow(-1);
+function start(keys,title){R={hist:[],queue:keys.slice(),total:keys.length,done:0,hp:5,right:0,tries:0,xp:0,title,t0:Date.now(),miss:new Set()};$('home').hidden=true;$('lesson').hidden=false;$('go').onclick=goHandler;next()}
 function bar(){$('pg').style.width=(R.done/R.total*100)+'%';$('hp').textContent='♥ '+R.hp}
 const KIND={mc:'Wähle die Antwort',tf:'Richtig oder falsch?',or:'Tippe in der richtigen Reihenfolge',ma:'Tippe die passenden Paare an',gap:'Fülle die Lücken',bug:'Finde den Fehler',ty:'Tippe die Antwort'};
 function next(){
@@ -248,7 +291,7 @@ function next(){
       $(side?'mr':'ml').appendChild(c)});
     mk(left,0);mk(right,1);R.mark=()=>{};
   }
-  R.locked=false;
+  R.locked=false;rshow(-1);
 }
 function answerText(q){
   if(q.t==='gap'){let c=q.code;q.f.forEach(f=>c=c.replace('___',f));return ind(c)}
@@ -269,6 +312,7 @@ const goHandler=()=>{
   const ans=answerText(q);$('fb').querySelector('.a').textContent=(ok&&q.t!=='bug')||!ans?'':(q.t==='gap'||q.t==='or'?ans:'Antwort: '+ans);
   $('fb').querySelector('.e').textContent=q.e;
   $('go').textContent=ok?'Continue':'Got it';$('go').disabled=false;
+  snap(ok);rshow(-1);
 };
 function end(){
   const won=R.hp>0;if(won){S.xp+=R.xp;if(!S.days.includes(today()))S.days.push(today())}save(true);
@@ -277,7 +321,7 @@ function end(){
   $('qa').innerHTML=`<div class="end">${ring(won?1:0.3,won?'var(--ok)':'var(--bad)')}<h2>${won?'Lesson done':'Out of hearts'}</h2><p class="sub"></p><div class="tiles"><div class="tile"><b>+${won?R.xp:0}</b><small>XP</small></div><div class="tile"><b>${acc} %</b><small>right answers</small></div><div class="tile"><b>${min}</b><small>min</small></div></div></div>`;
   $('qa').querySelector('.sub').textContent=won?R.title:'The ones you missed are saved in My mistakes. Try again.';
   $('qa').querySelector('svg').style.cssText='width:110px;height:110px';
-  const go=$('go');go.textContent='Back to the path';go.disabled=false;R.locked=false;go.onclick=()=>{go.onclick=goHandler;home()};
+  const go=$('go');go.textContent='Back to the path';go.disabled=false;R.locked=false;rshow(-1);go.onclick=()=>{go.onclick=goHandler;home()};
 }
 $('go').onclick=goHandler;
 $('quit').onclick=()=>{save(true);home()};
@@ -285,7 +329,7 @@ $('mix').onclick=()=>start(shuf(all.map(x=>x.k)).slice(0,15),'Mixed review');
 $('mis').onclick=()=>S.mis.length&&start(shuf(S.mis).slice(0,15),'My mistakes');
 $('hard').onclick=()=>{const ty=all.filter(x=>x.q.t==='ty').map(x=>x.k);start([...shuf(ty.filter(k=>!S.m[k])),...shuf(ty.filter(k=>S.m[k]))].slice(0,12),'Typing only')};
 $('reset').onclick=e=>{const b=e.target;if(b.dataset.c){S={xp:0,days:[],m:{},mis:[],w:{},t:0};save(true);delete b.dataset.c;b.textContent='Reset progress';home()}else{b.dataset.c=1;b.textContent='Tap again to erase all progress'}};
-document.addEventListener('keydown',e=>{if($('lesson').hidden)return;const typing=e.target.tagName==='INPUT';
+document.addEventListener('keydown',e=>{if($('lesson').hidden)return;if(rkey(e))return;const typing=e.target.tagName==='INPUT';
   if(!typing){const n=+e.key;if(n>=1&&n<=4){const o=document.querySelectorAll('#body > .opts .opt')[n-1];if(o)o.click()}}
   if(e.key==='Enter'&&!$('go').disabled){e.preventDefault();$('go').click()}});
 let lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth!==lastW){lastW=window.innerWidth;if(!$('home').hidden)home()}});
