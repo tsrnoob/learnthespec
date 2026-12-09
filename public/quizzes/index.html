@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My quizzes</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* The front door to the private study quizzes. Same family as the quizzes themselves:
+   white ground, ink navy, Nunito, one round stone per quiz with a ring that fills as
+   questions are mastered. To add a quiz, copy one <a class="card"> block below and set
+   href, data-key (the quiz's localStorage key), data-n (its question count) and --c. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121519);--ink:light-dark(#1d2633,#e8ecf1);--mut:light-dark(#6b7684,#9aa5b3);--line:light-dark(#e3e7ec,#2a3038);--card:light-dark(#ffffff,#1a1f25);--blue:#2463a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 6px}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
+.stats{display:flex;gap:14px;font-weight:800;white-space:nowrap}
+.sub{color:var(--mut);margin:4px 0 18px}
+.card{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:14px;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;background:var(--card);color:inherit;text-decoration:none}
+.card:active{transform:translateY(2px);border-bottom-width:3px}
+.card:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+.stone{flex:none;width:70px;height:70px;position:relative}
+.stone svg{width:70px;height:70px;display:block}
+.stone b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:900;letter-spacing:.02em}
+.nt{flex:1;font-weight:800;font-size:18px;line-height:1.2}
+.nt small{display:block;font-weight:600;color:var(--mut);font-size:14px;margin-top:2px}
+.nt i{display:block;font-style:normal;font-size:13px;font-weight:800;color:light-dark(var(--c),color-mix(in srgb,var(--c) 55%,#fff));margin-top:5px}
+.arr{flex:none;font-size:28px;font-weight:900;color:var(--mut);line-height:1}
+.foot{color:var(--mut);font-size:13px;padding:10px 0 30px}
+@media (prefers-reduced-motion:no-preference){.ring{transition:stroke-dasharray .5s}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>My quizzes</h1><div class="stats"><span id="xp">0 XP</span><span id="days">0 days</span></div></div>
+  <p class="sub">Pick one to practice. Every quiz has an “All quizzes” link that brings you back here.</p>
+
+  <a class="card" href="/eipi-quiz/" data-key="eipiquiz1" data-n="146" style="--c:#2463a8">
+    <span class="stone"><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="31" fill="none" stroke="var(--line)" stroke-width="6"/><circle class="ring" cx="37" cy="37" r="31" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 195" transform="rotate(-90 37 37)"/><circle cx="37" cy="37" r="25" fill="var(--c)"/></svg><b>EIPI</b></span>
+    <span class="nt">EIPI Code Quiz<small>Java from the homework, weeks 1 to 7</small><i>Not started yet</i></span>
+    <span class="arr" aria-hidden="true">›</span>
+  </a>
+
+  <a class="card" href="/fa-quiz/" data-key="faquiz1" data-n="185" style="--c:#2e9e5b">
+    <span class="stone"><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="31" fill="none" stroke="var(--line)" stroke-width="6"/><circle class="ring" cx="37" cy="37" r="31" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 195" transform="rotate(-90 37 37)"/><circle cx="37" cy="37" r="25" fill="var(--c)"/></svg><b>FA</b></span>
+    <span class="nt">FA Term Quiz<small>Financial Accounting terms, Units 1 to 6</small><i>Not started yet</i></span>
+    <span class="arr" aria-hidden="true">›</span>
+  </a>
+
+  <p class="foot">Progress is read from this browser, so each device shows its own. Tip: add this page to your home screen and every quiz is one tap away.</p>
+</main>
+<script>
+{
+// Each quiz keeps its state in localStorage under its own key: {xp, days[], m{question:1}, mis[]}.
+// A quiz also stores its question count under key+'N' when opened; data-n is the fallback.
+const C=2*Math.PI*31,days=new Set();let xp=0;
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+function paint(){
+  xp=0;days.clear();
+  document.querySelectorAll('.card').forEach(a=>{
+    const s=read(a.dataset.key)||{},total=+read(a.dataset.key+'N')||+a.dataset.n||0;
+    const done=Math.min(Object.keys(s.m||{}).length,total),mis=(s.mis||[]).length;
+    xp+=+s.xp||0;(s.days||[]).forEach(d=>days.add(d));
+    a.querySelector('.ring').setAttribute('stroke-dasharray',(total?C*done/total:0)+' '+C);
+    a.querySelector('i').textContent=done||mis?done+' of '+total+' mastered'+(mis?' · '+mis+' to review':''):'Not started yet';
+  });
+  document.getElementById('xp').textContent=xp+' XP';
+  document.getElementById('days').textContent=days.size+(days.size===1?' day':' days');
+}
+paint();
+// Coming back with the browser's back button can show a cached copy; repaint so the numbers are current.
+window.addEventListener('pageshow',paint);
+}
+</script>
+</body>
+</html>

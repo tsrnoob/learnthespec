@@ -6,3 +6,6 @@
 
 /eipi-quiz/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/quizzes/*
+  X-Robots-Tag: noindex, nofollow, noarchive
