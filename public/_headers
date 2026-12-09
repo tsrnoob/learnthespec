@@ -3,3 +3,6 @@
 
 /fa-quiz/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/eipi-quiz/*
+  X-Robots-Tag: noindex, nofollow, noarchive
