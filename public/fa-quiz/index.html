@@ -21,6 +21,8 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:620px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 button{font:inherit;color:inherit;cursor:pointer}
+.back{display:inline-block;margin-top:6px;padding:12px 12px 12px 0;color:var(--mut);font-weight:800;font-size:14px;text-decoration:none}
+.back+.top{padding-top:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 6px}
 h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
 .stats{display:flex;gap:14px;font-weight:800;white-space:nowrap}
@@ -88,6 +90,7 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:90
 <body>
 
 <div id="home" class="wrap">
+  <a class="back" href="/quizzes/">‹ All quizzes</a>
   <div class="top"><h1>FA Term Quiz</h1><div class="stats"><span id="xp">0 XP</span><span id="days">0 days</span></div></div>
   <p class="sub">The term map as short questions. One tap or one quick sum each, 10 questions a lesson. Wrong ones come back until you get them.</p>
   <div class="quick">
@@ -330,6 +333,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const all=[];L.forEach(l=>l.qs.forEach((q,i)=>all.push({k:l.id+i,q,l})));
+try{localStorage.setItem(KEY+'N',all.length)}catch(e){} /* question count, read by /quizzes/ */
 const find=k=>all.find(x=>x.k===k);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 

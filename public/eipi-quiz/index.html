@@ -28,6 +28,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
 [hidden]{display:none!important}
+.back{display:inline-block;margin-top:6px;padding:12px 12px 12px 0;color:var(--mut);font-weight:800;font-size:14px;text-decoration:none}
+.back+.top{padding-top:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 6px}
 h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
 .stats{display:flex;gap:14px;font-weight:800;white-space:nowrap}
@@ -119,6 +121,7 @@ pre.code{margin:0 0 14px;background:var(--code);border:2px solid var(--line);bor
 </head>
 <body>
 <div id="home" class="wrap">
+  <a class="back" href="/quizzes/">‹ All quizzes</a>
   <div class="top"><h1>EIPI Code Quiz</h1><div class="stats"><span id="xp">0 XP</span><span id="days">0 days</span></div></div>
   <p class="sub">Java from the homework, bit by bit. Each lesson starts with taps and ends with short typing. 10 questions a round; wrong ones come back until you get them.</p>
   <div class="quick">
@@ -150,6 +153,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const all=[];L.forEach(l=>l.qs.forEach((q,i)=>all.push({k:l.id+i,q,l})));
+try{localStorage.setItem(KEY+'N',all.length)}catch(e){} /* question count, read by /quizzes/ */
 const find=k=>all.find(x=>x.k===k);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const narrow=()=>window.innerWidth<480;
