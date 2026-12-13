@@ -57,8 +57,9 @@
         body: JSON.stringify(q.get() || {}),
       });
       if (r.status === 401) { setPw(''); note = 'Wrong password. Please log in again.'; paintUi(); return 401; }
-      const j = await r.json();
-      if (!r.ok || !j.ok) throw 0;
+      let j = {};
+      try { j = await r.json(); } catch (e) {}
+      if (!r.ok || !j.ok) throw new Error('Not saved, server says: ' + (j.message || 'error ' + r.status));
       // Merge with what is here now: answers given while the request was out stay.
       const merged = mergeProgress(q.get(), j.state);
       if (JSON.stringify(merged) !== JSON.stringify(q.get())) {
@@ -69,7 +70,8 @@
       note = 'Synced ' + hhmm();
       return true;
     } catch (e) {
-      note = 'Offline, will sync later';
+      // Show the server's reason (e.g. "GitHub said 403.") so a setup problem is visible.
+      note = e && e.message && e.message.startsWith('Not saved') ? e.message : 'Offline, will sync later';
       return false;
     } finally {
       q.busy = false;
@@ -101,7 +103,8 @@
   function draw(el) {
     el.textContent = '';
     if (getPw()) {
-      el.append('Logged in, progress syncs between your devices. ' + (note ? note + '. ' : ''));
+      const ok = !note || note.startsWith('Synced') || note.startsWith('Checking');
+      el.append(ok ? 'Logged in, progress syncs between your devices. ' + (note ? note + '. ' : '') : 'Logged in. ' + note + ' ');
       const out = document.createElement('button');
       out.type = 'button'; out.textContent = 'Log out'; out.style.cssText = linkCss;
       out.onclick = () => { setPw(''); note = ''; paintUi(); window.dispatchEvent(new Event('quizlogin')); };
@@ -122,7 +125,7 @@
       setPw(pw); note = 'Checking…'; paintUi();
       const res = quizzes.length ? await syncAll() : [true];
       if (res.includes(401)) return; // sync() already logged out and said so
-      if (res.every((x) => x === false)) note = 'Could not reach the server, saved the password and will try again';
+      if (res.every((x) => x === false) && note.startsWith('Offline')) note = 'Could not reach the server, saved the password and will try again';
       paintUi();
       window.dispatchEvent(new Event('quizlogin'));
     };
