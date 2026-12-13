@@ -51,8 +51,10 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:90
     <span class="arr" aria-hidden="true">›</span>
   </a>
 
-  <p class="foot">Progress is read from this browser, so each device shows its own. Tip: add this page to your home screen and every quiz is one tap away.</p>
+  <p class="foot" id="qlogin" style="padding-bottom:4px"></p>
+  <p class="foot" style="padding-top:0">Tip: add this page to your home screen and every quiz is one tap away.</p>
 </main>
+<script src="/quizzes/sync.js"></script>
 <script>
 {
 // Each quiz keeps its state in localStorage under its own key: {xp, days[], m{question:1}, mis[]}.
@@ -72,6 +74,7 @@ function paint(){
   document.getElementById('days').textContent=days.size+(days.size===1?' day':' days');
 }
 paint();
+if(window.QSync){document.querySelectorAll('.card').forEach(a=>QSync.attach(a.dataset.key,null,null,paint));QSync.ui(document.getElementById('qlogin'))}
 // Coming back with the browser's back button can show a cached copy; repaint so the numbers are current.
 window.addEventListener('pageshow',paint);
 }
