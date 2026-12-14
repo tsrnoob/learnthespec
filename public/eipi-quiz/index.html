@@ -278,9 +278,9 @@ function next(){
     R.mark=()=>rows.forEach((el,i)=>{if(i===q.a)el.classList.add('good');else if(el.classList.contains('sel'))el.classList.add('wrong')});
   }else if(q.t==='ty'){
     const code=q.code?(q.gap?'<pre class="code">'+ind(q.code).split('___').map(hl).join('<span class="gap next">?</span>')+'</pre>':codeHTML(q.code)):'';
-    body.innerHTML=code+`<div class="ty"><input id="ans" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.gap?'missing piece':'output'}"><div class="keys" id="keys"></div><p class="hint">${q.gap?'Leerzeichen und ein Semikolon am Ende sind egal.':'Genau so, wie es in der Konsole steht.'}</p></div>`;
+    body.innerHTML=code+`<div class="ty"><input id="ans" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.gap?'missing piece':'output'}"><div class="keys" id="keys"></div><p class="hint">${q.gap?'Spaces and a semicolon at the end do not matter.':'Exactly as it appears in the console.'}</p></div>`;
     const inp=$('ans');
-    (q.gap?['(',')','[',']','.',';','=','+','-','*','/','%','<','>','!','&','|','"',"'",'@','_',',']:['.',',','-',' ','"','[',']']).forEach(ch=>{const k=document.createElement('button');k.type='button';k.textContent=ch===' '?'␣':ch;k.setAttribute('aria-label','Zeichen '+(ch===' '?'Leerzeichen':ch));
+    (q.gap?['(',')','[',']','.',';','=','+','-','*','/','%','<','>','!','&','|','"',"'",'@','_',',']:['.',',','-',' ','"','[',']']).forEach(ch=>{const k=document.createElement('button');k.type='button';k.textContent=ch===' '?'␣':ch;k.setAttribute('aria-label','Key '+(ch===' '?'space':ch));
       k.onpointerdown=e=>e.preventDefault();k.onclick=()=>{if(R.locked)return;const a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+ch+inp.value.slice(z);inp.focus();inp.setSelectionRange(a+1,a+1);inp.oninput()};$('keys').appendChild(k)});
     inp.oninput=()=>{R.ans=inp.value;go.disabled=!inp.value.trim()};
     R.mark=ok=>{inp.classList.add(ok?'good':'wrong');inp.readOnly=true;inp.blur()};
