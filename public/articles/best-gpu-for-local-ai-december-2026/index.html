@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6413233215513891">
+<script id="google-cmp" async src="https://fundingchoicesmessages.google.com/i/pub-6413233215513891?ers=1"></script>
+<title>Best GPU for Local AI, December 2026 — Learnthespec</title>
+<meta name="description" content="Seventeen graphics cards for local AI by in-stock price per gigabyte of VRAM, with bandwidth, power and driver support. Checked 30 December 2026.">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+
+    html, body { height: 100%; margin: 0; background: #0A0C10; }
+    a { color: #E4703A; text-decoration: none; }
+    a:hover { color: #F5936A; }
+
+    .root { position: relative; width: 100%; height: 100vh; overflow: hidden;
+      background: linear-gradient(155deg, #1B1F28 0%, #101319 46%, #090B0F 100%);
+      font-family: 'Nunito Sans', system-ui, sans-serif; font-weight: 400;
+      color: #E9EBEF; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    .glow { position: absolute; top: -180px; right: -140px; width: 660px; height: 660px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(228,112,58,0.10) 0%, rgba(228,112,58,0) 68%); pointer-events: none; }
+
+    .page { position: relative; height: 100%; overflow-y: auto; box-sizing: border-box;
+      padding: 46px 56px 118px 56px; transition: filter .4s ease;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent; }
+    .page::-webkit-scrollbar { width: 7px; }
+    .page::-webkit-scrollbar-track { background: transparent; }
+    .page::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+    .root.searching .page { filter: blur(7px); }
+
+    .top { display: flex; gap: 44px; align-items: flex-start; }
+    .col { flex-grow: 1; min-width: 0; max-width: 760px; }
+    .rail { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+    .rail-left { width: 160px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+
+    .wordmark { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: #E9EBEF; display: inline-block; margin-bottom: 30px; }
+
+    .crumb { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #E4703A; margin-bottom: 16px; }
+
+    h1 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.06;
+      letter-spacing: -0.03em; margin: 0 0 16px 0; max-width: 18ch; text-wrap: balance; }
+    .standfirst { font-size: 20px; font-weight: 500; line-height: 1.5; color: #C3C9D3;
+      margin-bottom: 26px; max-width: 34em; }
+
+    .byline { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+      padding: 14px 0 16px 0; border-top: 1px solid rgba(255,255,255,0.10);
+      border-bottom: 1px solid rgba(255,255,255,0.10); margin-bottom: 30px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; color: #6C7482; }
+    .byline .who { color: #E9EBEF; }
+    .badge { border: 1px solid rgba(111,184,148,0.40); color: #6FB894; border-radius: 999px;
+      padding: 4px 11px; font-size: 9.5px; letter-spacing: 0.12em; }
+
+    .prose p { font-size: 17px; font-weight: 500; line-height: 1.65; color: #C3C9D3;
+      margin: 0 0 16px 0; max-width: 32em; }
+    .prose strong { color: #E9EBEF; font-weight: 700; }
+    .prose h2 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px;
+      letter-spacing: 0.13em; text-transform: uppercase; color: #E9EBEF;
+      margin: 38px 0 14px 0; }
+    .prose sup { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; }
+    .prose sup a { color: #E4703A; padding: 0 1px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #E9EBEF; }
+
+    .def { border-left: 2px solid rgba(155,162,174,0.35); padding: 2px 0 2px 18px;
+      margin: 0 0 16px 0; max-width: 32em; }
+    .def p { font-size: 16.5px; margin: 0; color: #9BA2AE; }
+    .def .term { color: #E9EBEF; font-weight: 700; }
+
+    .tablewrap { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 0 8px 0;
+      border: 1px solid rgba(255,255,255,0.10); border-radius: 8px; background: rgba(255,255,255,0.035);
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.18) transparent; }
+    .tablewrap::-webkit-scrollbar { height: 7px; }
+    .tablewrap::-webkit-scrollbar-track { background: transparent; }
+    .tablewrap::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.17); border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; min-width: 660px; }
+    caption { text-align: left; padding: 15px 20px 0 20px; font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #6C7482; }
+    th { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 10.5px; letter-spacing: 0.11em;
+      text-transform: uppercase; color: #9BA2AE; text-align: left; padding: 15px 20px 10px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.13); white-space: nowrap; }
+    td { padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 15px; line-height: 1.42; color: #C3C9D3; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    td.name { color: #E9EBEF; font-family: 'Archivo', sans-serif; font-weight: 600;
+      font-size: 14px; white-space: nowrap; }
+    td.num { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #E9EBEF;
+      white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td.quiet { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6C7482; }
+    td.best { color: #6FB894; }
+    td.no { color: #E08876; }
+    .bar { display: block; height: 3px; background: #E4703A; border-radius: 2px; margin-top: 5px; }
+    .bar.g { background: #6FB894; }
+    .tablenote { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.7;
+      color: #6C7482; margin: 0 0 30px 0; max-width: 62em; }
+
+    .ad { border: 1px dashed rgba(255,255,255,0.17); background: rgba(255,255,255,0.025); border-radius: 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      box-sizing: border-box; text-align: center; }
+    .ad-tag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #6C7482; }
+    .ad-size { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #565E6C; padding: 0 16px; }
+    .ad-note { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #4E5663; line-height: 1.6; padding: 0 22px; }
+    .ad-incontent { height: 280px; margin: 0 0 34px 0; }
+    .ad.ad-inline { display: none; }
+
+    .sources { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 8px; padding: 24px 26px; margin: 40px 0 0 0; }
+    .sources h2 { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 12px;
+      letter-spacing: 0.15em; text-transform: uppercase; color: #E9EBEF; margin: 0 0 6px 0; }
+    .sources-note { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.7;
+      color: #6C7482; margin-bottom: 18px; }
+    .sources ol { margin: 0; padding-left: 22px; }
+    .sources li { font-size: 14.5px; line-height: 1.55; color: #9BA2AE; margin-bottom: 12px; }
+    .sources li:last-child { margin-bottom: 0; }
+    .sources .pub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      letter-spacing: 0.06em; color: #6C7482; display: block; margin-top: 3px; }
+
+    .corrections { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.75;
+      color: #6C7482; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 34px; padding-top: 18px; }
+
+    .signup { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 8px; padding: 26px 30px; margin-top: 34px; }
+    .signup-title { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 21px;
+      letter-spacing: -0.02em; margin-bottom: 7px; }
+    .signup-sub { font-size: 16px; line-height: 1.5; color: #9BA2AE; margin-bottom: 18px; max-width: 34em; }
+    .field-row { display: flex; align-items: stretch; max-width: 420px; }
+    .field { flex-grow: 1; min-width: 0; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.13); border-right: 0; border-radius: 999px 0 0 999px;
+      color: #E9EBEF; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; padding: 14px 20px; outline: none; }
+    .field::placeholder { color: #6C7482; }
+    .field-btn { background: #E4703A; color: #14171D; font-family: 'Archivo', sans-serif; font-weight: 700;
+      font-size: 13px; letter-spacing: 0.04em; padding: 14px 26px; border: 0;
+      border-radius: 0 999px 999px 0; cursor: pointer; white-space: nowrap; }
+    .field-btn:disabled { opacity: .6; cursor: default; }
+    .fineprint { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.65;
+      color: #6C7482; margin-top: 10px; }
+
+    .readnext { margin-top: 40px; }
+    .readnext-label { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 12px;
+      letter-spacing: 0.15em; text-transform: uppercase; color: #E9EBEF; margin-bottom: 14px; }
+    .rn { display: flex; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.07); align-items: baseline; }
+    .rn:last-of-type { border-bottom: 0; }
+    .rn-chip { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #6C7482;
+      width: 92px; flex-shrink: 0; letter-spacing: 0.1em; }
+    .rn-title { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 16px;
+      line-height: 1.26; letter-spacing: -0.012em; color: #9BA2AE; }
+    .rn-title a { color: #E9EBEF; }
+    .rn-sub { font-size: 14px; line-height: 1.45; color: #6C7482; margin-top: 3px; }
+
+    .foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #5C6473; letter-spacing: 0.06em; }
+
+    .anchor { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; z-index: 35;
+      background: rgba(14,17,22,0.96); border-top: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
+      gap: 18px; padding: 0 44px 0 16px; box-sizing: border-box; }
+    .anchor-close { position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7C8494; }
+    .anchor.gone { display: none; }
+
+    @media (max-width: 1200px) { .ad.ad-inline { display: flex; height: 250px; margin: 0 0 34px 0; } }
+    @media (max-width: 1440px) { .rail-left { display: none; } }
+    @media (max-width: 1180px) { .rail { display: none; } }
+    @media (max-width: 900px)  { .page { padding: 38px 30px 110px 30px; } h1 { font-size: 34px; } }
+    @media (max-width: 640px)  {
+      .page { padding: 30px 20px 104px 20px; }
+      h1 { font-size: 29px; }
+      .standfirst { font-size: 18px; }
+      .field-row { flex-direction: column; }
+      .field { border-right: 1px solid rgba(255,255,255,0.13); border-radius: 8px; }
+      .field-btn { border-radius: 8px; margin-top: 8px; }
+    }
+
+</style>
+<link rel="stylesheet" href="/assets/nav.css">
+<script src="/assets/analytics.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</head>
+<body class="has-anchor">
+
+<div class="root">
+  <div class="glow"></div>
+  <div class="page">
+    <div class="top">
+
+      <div class="rail-left">
+        <div class="ad" style="height: 600px;">
+          <div class="ad-tag">Advertisement</div>
+          <div class="ad-size">160 &times; 600</div>
+          <div class="ad-note">Wide skyscraper. Hidden below 1440 px, where it would squeeze the 32em measure.</div>
+        </div>
+      </div>
+
+      <div class="col">
+
+        <a class="wordmark" href="/">Learnthespec</a>
+
+        <div class="crumb">AI &middot; Comparisons</div>
+
+        <h1>Best GPU for Local AI, December 2026</h1>
+        <div class="standfirst">Seventeen graphics cards by the price of a gigabyte, at one shop on one day. What rose since September, what is in stock, how fast the memory is, and which drivers run it.</div>
+
+        <div class="byline">
+          <span class="who">Tsrnoob</span>
+          <span>30 DECEMBER 2026</span>
+          <span>COMPILED FROM 20 SOURCES</span>
+          <span class="badge">CHECKED 30 DEC 2026</span>
+        </div>
+
+        <div class="prose">
+
+          <h2>Price per gigabyte</h2>
+          <p>A model has to fit in the card&rsquo;s memory, so the useful price is per gigabyte.</p>
+          <div class="def"><p><span class="term">VRAM</span> — the memory on the graphics card, separate from system RAM. Ollama loads a model onto one card when it fits there, and spreads it across every card when it does not.<sup><a href="#s18">18</a></sup></p></div>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <caption>Cheapest in-stock listing per card, one retailer, EUR including VAT, 30 December 2026</caption>
+            <thead><tr><th>Card</th><th>VRAM</th><th>In stock from</th><th>Per GB</th><th>Src</th></tr></thead>
+            <tbody>
+              <tr><td class="name">GeForce RTX 3060</td><td class="num">12 GB</td><td class="num best">&euro;491</td><td class="num best">&euro;40.92</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">Arc Pro B60</td><td class="num">24 GB</td><td class="num">&euro;1,096</td><td class="num">&euro;45.67</td><td class="quiet"><a href="#s3">[3]</a></td></tr>
+              <tr><td class="name">Radeon RX 9060 XT 16GB</td><td class="num">16 GB</td><td class="num">&euro;819</td><td class="num">&euro;51.19</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">Arc Pro B65</td><td class="num">32 GB</td><td class="num">&euro;1,718</td><td class="num">&euro;53.69</td><td class="quiet"><a href="#s3">[3]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060 Ti 16GB</td><td class="num">16 GB</td><td class="num">&euro;887</td><td class="num">&euro;55.44</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">Radeon RX 7600</td><td class="num">8 GB</td><td class="num">&euro;479</td><td class="num">&euro;59.88</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">Arc Pro B70</td><td class="num">32 GB</td><td class="num">&euro;2,021</td><td class="num">&euro;63.16</td><td class="quiet"><a href="#s3">[3]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070</td><td class="num">16 GB</td><td class="num">&euro;1,030</td><td class="num">&euro;64.38</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070 GRE</td><td class="num">12 GB</td><td class="num">&euro;799</td><td class="num">&euro;66.58</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060</td><td class="num">8 GB</td><td class="num">&euro;560</td><td class="num">&euro;70.00</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070 XT</td><td class="num">16 GB</td><td class="num">&euro;1,178</td><td class="num">&euro;73.63</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">Radeon AI PRO R9700</td><td class="num">32 GB</td><td class="num">&euro;2,399</td><td class="num">&euro;74.97</td><td class="quiet"><a href="#s4">[4]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060 Ti 8GB</td><td class="num">8 GB</td><td class="num">&euro;606</td><td class="num">&euro;75.75</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5070</td><td class="num">12 GB</td><td class="num">&euro;935</td><td class="num">&euro;77.92</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5070 Ti</td><td class="num">16 GB</td><td class="num">&euro;1,556</td><td class="num">&euro;97.25</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5080</td><td class="num">16 GB</td><td class="num">&euro;1,990</td><td class="num">&euro;124.38</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5090</td><td class="num">32 GB</td><td class="num no">&euro;8,049</td><td class="num no">&euro;251.53</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tablenote"><strong>LOWEST PRICE MARKED &ldquo;SOFORT VERF&Uuml;GBAR&rdquo; (IN STOCK) AT ALTERNATE.DE, READ IN ONE PASS ON 30 DECEMBER 2026, SHIPPING NOT INCLUDED.</strong> PER GB IS OUR DIVISION OF PRICE BY VRAM. REFURBISHED CARDS AND THE RTX 3050 ARE LEFT OUT. THE RTX 5050 AND ARC B580 ARE LISTED BUT NOT IN STOCK. THE SHOP&rsquo;S B65 TEXT SAYS 24 GB IN ONE LINE; ITS SPECIFICATION TABLE AND INTEL BOTH SAY 32 GB. <a href="#s5">[5]</a> <a href="#s14">[14]</a></p>
+
+        <div class="prose">
+
+          <h2>What changed since September</h2>
+          <p>Our <a href="/articles/best-gpu-for-local-ai-september-2026/">September edition</a> read the same shop. Each of the twelve cards in both editions has a higher lowest listing now, and the dearest card rose most.</p>
+          <p>A listed price is not always one you can pay. The cheapest RX 9060 XT listing barely moved, but it cannot be ordered. The cheapest one in stock costs over half as much again.<sup><a href="#s2">2</a></sup></p>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <caption>Lowest listing in September and December, and what is in stock, EUR</caption>
+            <thead><tr><th>Card</th><th>Listed, 5 Sep</th><th>Listed, 30 Dec</th><th>Change</th><th>In stock, 30 Dec</th><th>Listings in stock</th><th>Src</th></tr></thead>
+            <tbody>
+              <tr><td class="name">GeForce RTX 5090</td><td class="num">&euro;4,888</td><td class="num">&euro;7,847</td><td class="num no">+61%</td><td class="num">&euro;8,049</td><td class="num">14 of 37</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070 XT</td><td class="num">&euro;776</td><td class="num">&euro;1,178</td><td class="num">+52%</td><td class="num">&euro;1,178</td><td class="num">26 of 31</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070</td><td class="num">&euro;679</td><td class="num">&euro;1,030</td><td class="num">+52%</td><td class="num">&euro;1,030</td><td class="num">2 of 5</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5080</td><td class="num">&euro;1,469</td><td class="num">&euro;1,879</td><td class="num">+28%</td><td class="num">&euro;1,990</td><td class="num">13 of 44</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5070 Ti</td><td class="num">&euro;1,179</td><td class="num">&euro;1,387</td><td class="num">+18%</td><td class="num">&euro;1,556</td><td class="num">2 of 32</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060 Ti 16GB</td><td class="num">&euro;722</td><td class="num">&euro;849</td><td class="num">+18%</td><td class="num">&euro;887</td><td class="num">16 of 33</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 3060</td><td class="num">&euro;437</td><td class="num">&euro;491</td><td class="num">+12%</td><td class="num">&euro;491</td><td class="num">3 of 5</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5070</td><td class="num">&euro;835</td><td class="num">&euro;935</td><td class="num">+12%</td><td class="num">&euro;935</td><td class="num">24 of 36</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">Radeon RX 7600</td><td class="num">&euro;341</td><td class="num">&euro;370</td><td class="num">+9%</td><td class="num">&euro;479</td><td class="num">1 of 2</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060</td><td class="num">&euro;441</td><td class="num">&euro;475</td><td class="num">+8%</td><td class="num">&euro;560</td><td class="num">9 of 34</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+              <tr><td class="name">Radeon RX 9060 XT 16GB</td><td class="num">&euro;516</td><td class="num">&euro;519</td><td class="num">Under 1%</td><td class="num">&euro;819</td><td class="num">10 of 18</td><td class="quiet"><a href="#s2">[2]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060 Ti 8GB</td><td class="num">&euro;544</td><td class="num">&euro;546</td><td class="num best">Under 1%</td><td class="num">&euro;606</td><td class="num">10 of 24</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tablenote">CHANGE COMPARES THE TWO LISTED COLUMNS. THE SEPTEMBER EDITION TOOK THE LOWEST LISTING AND DID NOT RECORD STOCK, SO ITS FIGURES ARE NOT COMPARED WITH THE IN-STOCK COLUMN. ONE RX 9070 XT BUNDLE WITH SYSTEM MEMORY IS LEFT OUT. ONE SHOP IS NOT THE MARKET.</p>
+
+        <div class="ad ad-incontent">
+          <div class="ad-tag">Advertisement</div>
+          <div class="ad-size">336 &times; 280 &mdash; in-content, below the tables</div>
+        </div>
+
+        <div class="ad ad-inline">
+          <div class="ad-tag">Advertisement</div>
+          <div class="ad-size">300 &times; 250 &mdash; rail unit, moved inline below 1200 px</div>
+        </div>
+
+        <div class="prose">
+
+          <h2>Memory speed and power</h2>
+          <p>Capacity decides whether a model runs. Memory speed limits how fast it answers.</p>
+          <div class="def"><p><span class="term">Memory bandwidth</span> — how much data moves between the card&rsquo;s memory and its processor each second, in GB/s. It ranges from 288 on the RX 7600 to 1,792 on the RTX 5090.<sup><a href="#s12">12</a></sup><sup><a href="#s6">6</a></sup></p></div>
+          <p>The cheapest 16 GB Radeon has half the bandwidth of the RX 9070. Intel&rsquo;s two 32 GB cards come close to the RX 9070 and draw about the same power.</p>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <caption>Bus width, memory bandwidth and board power, as each vendor publishes them, 30 Dec 2026</caption>
+            <thead><tr><th>Card</th><th>Bus</th><th>Bandwidth</th><th>Power</th><th>Src</th></tr></thead>
+            <tbody>
+              <tr><td class="name">GeForce RTX 5090</td><td class="num">512-bit</td><td class="num">1,792 GB/s</td><td class="num">575 W</td><td class="quiet"><a href="#s6">[6]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5080</td><td class="num">256-bit</td><td class="num">960 GB/s</td><td class="num">360 W</td><td class="quiet"><a href="#s6">[6]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5070 Ti</td><td class="num">256-bit</td><td class="num">896 GB/s</td><td class="num">300 W</td><td class="quiet"><a href="#s6">[6]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5070</td><td class="num">192-bit</td><td class="num">672 GB/s</td><td class="num">250 W</td><td class="quiet"><a href="#s6">[6]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070 XT</td><td class="num">256-bit</td><td class="num">640 GB/s</td><td class="num">304 W</td><td class="quiet"><a href="#s10">[10]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070</td><td class="num">256-bit</td><td class="num">640 GB/s</td><td class="num">220 W</td><td class="quiet"><a href="#s9">[9]</a></td></tr>
+              <tr><td class="name">Radeon AI PRO R9700</td><td class="num">256-bit</td><td class="num">640 GB/s</td><td class="num">300 W</td><td class="quiet"><a href="#s13">[13]</a></td></tr>
+              <tr><td class="name">Arc Pro B70</td><td class="num">256-bit</td><td class="num">608 GB/s</td><td class="num">230 W</td><td class="quiet"><a href="#s15">[15]</a></td></tr>
+              <tr><td class="name">Arc Pro B65</td><td class="num">256-bit</td><td class="num">608 GB/s</td><td class="num">200 W</td><td class="quiet"><a href="#s14">[14]</a></td></tr>
+              <tr><td class="name">Arc Pro B60</td><td class="num">192-bit</td><td class="num">456 GB/s</td><td class="num">200 W</td><td class="quiet"><a href="#s16">[16]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060 Ti</td><td class="num">128-bit</td><td class="num">448 GB/s</td><td class="num">180 W</td><td class="quiet"><a href="#s6">[6]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5060</td><td class="num">128-bit</td><td class="num">448 GB/s</td><td class="num">145 W</td><td class="quiet"><a href="#s6">[6]</a></td></tr>
+              <tr><td class="name">Radeon RX 9070 GRE</td><td class="num">192-bit</td><td class="num">432 GB/s</td><td class="num">220 W</td><td class="quiet"><a href="#s11">[11]</a></td></tr>
+              <tr><td class="name">Radeon RX 9060 XT 16GB</td><td class="num">128-bit</td><td class="num">320 GB/s</td><td class="num">160 W</td><td class="quiet"><a href="#s8">[8]</a></td></tr>
+              <tr><td class="name">Radeon RX 7600</td><td class="num">128-bit</td><td class="num">288 GB/s</td><td class="num">165 W</td><td class="quiet"><a href="#s12">[12]</a></td></tr>
+              <tr><td class="name">GeForce RTX 3060</td><td class="num">192-bit</td><td class="quiet">Not published</td><td class="num">170 W</td><td class="quiet"><a href="#s7">[7]</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tablenote">EACH ROW IS THE VENDOR&rsquo;S OWN PAGE FOR THAT CARD, SO NO CELL IS MARKED BEST OR WORST. NVIDIA CALLS THE POWER FIGURE TOTAL GRAPHICS POWER, AMD TYPICAL OR TOTAL BOARD POWER, INTEL TBP. AMD&rsquo;S RADEON RX BANDWIDTHS ARE &ldquo;UP TO&rdquo;. NVIDIA GIVES NO BANDWIDTH FOR THE RTX 3060.</p>
+
+        <div class="prose">
+
+          <h2>Six ways to 32 GB</h2>
+          <p>The RTX 5090 was the only single 32 GB card in our September table. Intel and AMD workstation cards now sit beside it.</p>
+          <p>The Arc Pro B65 costs about a fifth of the RTX 5090 and has about a third of its bandwidth. Two smaller cards cost about the same as the B65, but Ollama prefers one card because splitting a model moves data across the PCI bus.<sup><a href="#s18">18</a></sup></p>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <caption>Routes to 32 GB of VRAM, in-stock prices, EUR, 30 Dec 2026</caption>
+            <thead><tr><th>Route</th><th>Cost</th><th>Bandwidth</th><th>Power</th><th>Trade</th><th>Src</th></tr></thead>
+            <tbody>
+              <tr><td class="name">Two RX 9060 XT 16GB</td><td class="num best">&euro;1,638</td><td class="num">320 GB/s each</td><td class="num">320 W</td><td>Two slots, and the model is split across them</td><td class="quiet"><a href="#s2">[2]</a><a href="#s8">[8]</a></td></tr>
+              <tr><td class="name">One Arc Pro B65</td><td class="num">&euro;1,718</td><td class="num">608 GB/s</td><td class="num">200 W</td><td>No CUDA and no ROCm</td><td class="quiet"><a href="#s3">[3]</a><a href="#s14">[14]</a></td></tr>
+              <tr><td class="name">Two RTX 5060 Ti 16GB</td><td class="num">&euro;1,774</td><td class="num">448 GB/s each</td><td class="num">360 W</td><td>Two slots, and the model is split across them</td><td class="quiet"><a href="#s1">[1]</a><a href="#s6">[6]</a></td></tr>
+              <tr><td class="name">One Arc Pro B70</td><td class="num">&euro;2,021</td><td class="num">608 GB/s</td><td class="num">230 W</td><td>No CUDA and no ROCm</td><td class="quiet"><a href="#s3">[3]</a><a href="#s15">[15]</a></td></tr>
+              <tr><td class="name">One Radeon AI PRO R9700</td><td class="num">&euro;2,399</td><td class="num">640 GB/s</td><td class="num">300 W</td><td>Ollama lists it for ROCm on Linux only</td><td class="quiet"><a href="#s4">[4]</a><a href="#s13">[13]</a><a href="#s17">[17]</a></td></tr>
+              <tr><td class="name">One RTX 5090</td><td class="num no">&euro;8,049</td><td class="num">1,792 GB/s</td><td class="num">575 W</td><td>The price</td><td class="quiet"><a href="#s1">[1]</a><a href="#s6">[6]</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tablenote">TWO-CARD COSTS AND POWER ARE OUR SUMS OF THE SINGLE-CARD FIGURES ABOVE. BANDWIDTH IS SHOWN PER CARD.</p>
+
+        <div class="prose">
+
+          <h2>Above 32 GB</h2>
+          <p>More than 32 GB on one card means a workstation model. NVIDIA&rsquo;s cost less per gigabyte than its top gaming card.</p>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <caption>NVIDIA&rsquo;s largest cards, in-stock prices, EUR, 30 Dec 2026</caption>
+            <thead><tr><th>Card</th><th>VRAM</th><th>In stock from</th><th>Per GB</th><th>Src</th></tr></thead>
+            <tbody>
+              <tr><td class="name">RTX PRO 6000 Blackwell Max-Q</td><td class="num">96 GB</td><td class="num">&euro;18,550</td><td class="num best">&euro;193.23</td><td class="quiet"><a href="#s4">[4]</a></td></tr>
+              <tr><td class="name">RTX PRO 5000 Blackwell</td><td class="num">48 GB</td><td class="num">&euro;9,421</td><td class="num">&euro;196.27</td><td class="quiet"><a href="#s4">[4]</a></td></tr>
+              <tr><td class="name">GeForce RTX 5090</td><td class="num">32 GB</td><td class="num">&euro;8,049</td><td class="num no">&euro;251.53</td><td class="quiet"><a href="#s1">[1]</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tablenote">SAME SHOP, SAME PASS. THE 72 GB RTX PRO 5000 IS LISTED BUT NOT IN STOCK.</p>
+
+        <div class="prose">
+
+          <h2>Drivers on Linux and Windows</h2>
+          <p>A local AI tool reaches the card through a compute stack. The stack decides which cards work, and on which system.</p>
+          <div class="def"><p><span class="term">CUDA and ROCm</span> — NVIDIA&rsquo;s and AMD&rsquo;s compute stacks. Ollama needs CUDA capability 5.0 with driver 550 on current GeForce cards, and ROCm v7 on Radeon.<sup><a href="#s17">17</a></sup></p></div>
+          <div class="def"><p><span class="term">Vulkan</span> — a graphics interface that works across vendors. Ollama uses it for cards outside its CUDA and ROCm lists, and has it on by default once the backend is installed.<sup><a href="#s17">17</a></sup></p></div>
+          <p>AMD and Ollama disagree about Windows. AMD&rsquo;s ROCm 10.2.0 matrix supports the RX 9060 XT, RX 9070 XT and R9700 on Windows 11.<sup><a href="#s19">19</a></sup> Ollama&rsquo;s Windows list stops at the RX 7000 series.<sup><a href="#s17">17</a></sup></p>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <caption>What Ollama&rsquo;s hardware page lists, 30 Dec 2026</caption>
+            <thead><tr><th>Card</th><th>Stack</th><th>Linux</th><th>Windows</th><th>Src</th></tr></thead>
+            <tbody>
+              <tr><td class="name">GeForce RTX 5060 to 5090</td><td>CUDA, capability 12.0</td><td class="best">Yes</td><td class="best">Yes</td><td class="quiet"><a href="#s6">[6]</a><a href="#s17">[17]</a></td></tr>
+              <tr><td class="name">GeForce RTX 3060</td><td>CUDA, capability 8.6</td><td class="best">Yes</td><td class="best">Yes</td><td class="quiet"><a href="#s7">[7]</a><a href="#s17">[17]</a></td></tr>
+              <tr><td class="name">Radeon RX 7600</td><td>ROCm v7</td><td class="best">Yes</td><td class="best">Yes</td><td class="quiet"><a href="#s17">[17]</a><a href="#s19">[19]</a></td></tr>
+              <tr><td class="name">Radeon RX 9060 XT, 9070, 9070 GRE, 9070 XT</td><td>ROCm v7</td><td class="best">Yes</td><td class="no">Not on Ollama&rsquo;s ROCm list. Vulkan instead</td><td class="quiet"><a href="#s17">[17]</a></td></tr>
+              <tr><td class="name">Radeon AI PRO R9700</td><td>ROCm v7</td><td class="best">Yes</td><td class="no">Not on Ollama&rsquo;s ROCm list. Vulkan instead</td><td class="quiet"><a href="#s17">[17]</a></td></tr>
+              <tr><td class="name">Arc Pro B60, B65, B70</td><td>Vulkan, or SYCL in llama.cpp</td><td>No Arc card is named</td><td>No Arc card is named</td><td class="quiet"><a href="#s17">[17]</a><a href="#s20">[20]</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tablenote">OLLAMA&rsquo;S PAGE LINKS INTEL&rsquo;S LINUX DRIVER GUIDE UNDER VULKAN BUT NAMES NO ARC MODEL. LLAMA.CPP&rsquo;S SYCL BACKEND SUPPORTS THE ARC SERIES ON LINUX AND WINDOWS, AND THE ARC B580 IS THE ONLY B-SERIES CARD ON ITS VERIFIED LIST. <a href="#s20">[20]</a> THE RX 7600 WAS MISSING FROM AMD&rsquo;S LIST IN SEPTEMBER AND IS ON IT NOW. <a href="#s19">[19]</a></p>
+
+        <div class="prose">
+
+          <h2>Which one to pick</h2>
+          <p>Start from the size of the model you want to run, then buy the cheapest card that holds it on your system.</p>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <caption>Recommendation by use case</caption>
+            <thead><tr><th>If you</th><th>Pick</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td class="name">Want the lowest bill</td><td class="best">RTX 3060 12GB</td><td>&euro;40.92 per GB, the cheapest gigabyte here, and CUDA on both systems.</td></tr>
+              <tr><td class="name">Want 16 GB on Windows</td><td class="best">RTX 5060 Ti 16GB</td><td>&euro;55.44 per GB, and Ollama lists it on Windows.</td></tr>
+              <tr><td class="name">Want 16 GB on Linux</td><td class="best">RX 9060 XT 16GB</td><td>&euro;51.19 per GB, and Ollama lists it for ROCm. Check that the listing is in stock.</td></tr>
+              <tr><td class="name">Want 32 GB on one card</td><td class="best">Arc Pro B65</td><td>The cheapest single 32 GB card, at 200 W. You work through Vulkan or SYCL.</td></tr>
+              <tr><td class="name">Want 32 GB with ROCm</td><td class="best">Radeon AI PRO R9700</td><td>On Ollama&rsquo;s Linux list, at under a third of the RTX 5090&rsquo;s price.</td></tr>
+              <tr><td class="name">Need the fastest memory</td><td class="best">RTX 5090</td><td>1,792 GB/s, nearly three times the next 32 GB card.</td></tr>
+              <tr><td class="name">Want an RTX 5090 for its memory size</td><td class="no">Do not</td><td>Five other routes reach 32 GB for under a third of the price.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tablenote">EVERY FIGURE HERE APPEARS WITH ITS SOURCE EARLIER IN THE ARTICLE. FOR WHICH MODEL FITS IN HOW MUCH VRAM, SEE THE HARDWARE ARTICLE BELOW.</p>
+
+        <div class="sources" id="sources">
+          <h2>Sources</h2>
+          <div class="sources-note">ALL PAGES READ ON 30 DECEMBER 2026. NOTHING HERE WAS TESTED OR BOUGHT BY US. PRICES ARE ONE GERMAN RETAILER&rsquo;S OWN LISTINGS. SPECIFICATIONS AND DRIVER SUPPORT ARE THE VENDORS&rsquo; AND TOOLS&rsquo; OWN PAGES.</div>
+          <ol>
+            <li id="s1"><a href="https://www.alternate.de/Grafikkarten/NVIDIA-Grafikkarten" rel="nofollow noopener" target="_blank">Alternate, NVIDIA graphics cards</a>: the lowest listed price, the lowest in-stock price and the number of listings for every GeForce card, from all fourteen result pages.<span class="pub">ALTERNATE &middot; RETAILER LISTING</span></li>
+            <li id="s2"><a href="https://www.alternate.de/Grafikkarten/AMD-Grafikkarten" rel="nofollow noopener" target="_blank">Alternate, AMD graphics cards</a>: the same figures for every Radeon RX card, from all three result pages.<span class="pub">ALTERNATE &middot; RETAILER LISTING</span></li>
+            <li id="s3"><a href="https://www.alternate.de/Grafikkarten/Intel-Grafikkarten" rel="nofollow noopener" target="_blank">Alternate, Intel graphics cards</a>: in-stock prices for the Arc Pro B60, B65 and B70.<span class="pub">ALTERNATE &middot; RETAILER LISTING</span></li>
+            <li id="s4"><a href="https://www.alternate.de/Grafikkarten/AI-Komponenten/AI-Grafikkarten" rel="nofollow noopener" target="_blank">Alternate, AI graphics cards</a>: in-stock prices for the Radeon AI PRO R9700, RTX PRO 5000 and RTX PRO 6000 Max-Q.<span class="pub">ALTERNATE &middot; RETAILER LISTING</span></li>
+            <li id="s5"><a href="https://www.alternate.de/ASRock/Intel-Arc-Pro-B65-Creator-32GB-Grafikkarte/html/product/100220156" rel="nofollow noopener" target="_blank">Alternate, ASRock Arc Pro B65 Creator</a>: the price, stock state and 32 GB capacity, and the product text that says 24 GB.<span class="pub">ALTERNATE &middot; PRODUCT PAGE</span></li>
+            <li id="s6"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" rel="nofollow noopener" target="_blank">NVIDIA, GeForce card comparison</a>: bus width, memory bandwidth, total graphics power and CUDA capability for the RTX 50 series.<span class="pub">NVIDIA &middot; PRODUCT COMPARISON</span></li>
+            <li id="s7"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/" rel="nofollow noopener" target="_blank">NVIDIA, GeForce RTX 3060 family</a>: the 192-bit bus of the 12 GB card, 170 W and CUDA capability 8.6. No bandwidth figure.<span class="pub">NVIDIA &middot; PRODUCT PAGE</span></li>
+            <li id="s8"><a href="https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html" rel="nofollow noopener" target="_blank">AMD, Radeon RX 9060 XT 16GB</a>: bus width, bandwidth and typical board power.<span class="pub">AMD &middot; PRODUCT PAGE</span></li>
+            <li id="s9"><a href="https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html" rel="nofollow noopener" target="_blank">AMD, Radeon RX 9070</a>: bus width, bandwidth and typical board power.<span class="pub">AMD &middot; PRODUCT PAGE</span></li>
+            <li id="s10"><a href="https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html" rel="nofollow noopener" target="_blank">AMD, Radeon RX 9070 XT</a>: bus width, bandwidth and typical board power.<span class="pub">AMD &middot; PRODUCT PAGE</span></li>
+            <li id="s11"><a href="https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html" rel="nofollow noopener" target="_blank">AMD, Radeon RX 9070 GRE</a>: 12 GB capacity, bus width, bandwidth and typical board power.<span class="pub">AMD &middot; PRODUCT PAGE</span></li>
+            <li id="s12"><a href="https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html" rel="nofollow noopener" target="_blank">AMD, Radeon RX 7600</a>: bus width, bandwidth and typical board power.<span class="pub">AMD &middot; PRODUCT PAGE</span></li>
+            <li id="s13"><a href="https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html" rel="nofollow noopener" target="_blank">AMD, Radeon AI PRO R9700</a>: 32 GB capacity, bus width, peak bandwidth and total board power.<span class="pub">AMD &middot; PRODUCT PAGE</span></li>
+            <li id="s14"><a href="https://www.intel.com/content/www/us/en/products/sku/245796/intel-arc-pro-b65-graphics/specifications.html" rel="nofollow noopener" target="_blank">Intel, Arc Pro B65 specifications</a>: 32 GB capacity, bus width, bandwidth and board power.<span class="pub">INTEL &middot; PRODUCT SPECIFICATIONS</span></li>
+            <li id="s15"><a href="https://www.intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html" rel="nofollow noopener" target="_blank">Intel, Arc Pro B70 specifications</a>: bus width, bandwidth and board power.<span class="pub">INTEL &middot; PRODUCT SPECIFICATIONS</span></li>
+            <li id="s16"><a href="https://www.intel.com/content/www/us/en/products/sku/243916/intel-arc-pro-b60-graphics/specifications.html" rel="nofollow noopener" target="_blank">Intel, Arc Pro B60 specifications</a>: bus width, bandwidth and board power.<span class="pub">INTEL &middot; PRODUCT SPECIFICATIONS</span></li>
+            <li id="s17"><a href="https://docs.ollama.com/gpu" rel="nofollow noopener" target="_blank">Ollama, hardware support</a>: the supported NVIDIA and AMD cards on Linux and Windows, the driver versions, and Vulkan being on by default.<span class="pub">OLLAMA &middot; DOCUMENTATION</span></li>
+            <li id="s18"><a href="https://docs.ollama.com/faq" rel="nofollow noopener" target="_blank">Ollama, FAQ</a>: a model that fits one GPU is loaded there, and one that does not is spread across all of them.<span class="pub">OLLAMA &middot; DOCUMENTATION</span></li>
+            <li id="s19"><a href="https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html" rel="nofollow noopener" target="_blank">AMD, ROCm 10.2.0 compatibility matrix</a>: Windows 11 25H2 support for the RX 7600, RX 9060 XT, RX 9070 XT and R9700, and Ubuntu support for the RX 7600.<span class="pub">AMD &middot; ROCm DOCUMENTATION</span></li>
+            <li id="s20"><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md" rel="nofollow noopener" target="_blank">llama.cpp, SYCL backend</a>: Linux and Windows support for Intel Arc, with the Arc B580 as the only verified B-series model.<span class="pub">GGML-ORG &middot; DOCUMENTATION</span></li>
+          </ol>
+        </div>
+
+        <div class="corrections">
+          FOUND AN ERROR? GRAPHICS CARD PRICES MOVE WEEKLY AND DIFFER BY SHOP, COUNTRY AND STOCK.
+          MAIL <a href="mailto:contact@learnthespec.com">CONTACT@LEARNTHESPEC.COM</a> AND WE WILL CHECK IT AGAINST THE SOURCE.
+          CORRECTIONS ARE MADE IN PLACE AND NOTED HERE WITH THE DATE.
+        </div>
+
+        <div class="signup">
+          <div class="signup-title">Get the week's AI news in your inbox</div>
+          <div class="signup-sub">Everything that actually changed, in one email, every source linked.</div>
+          <form class="field-row" id="subscribe" novalidate>
+            <input class="field" type="email" name="email" required autocomplete="email"
+                   placeholder="you@example.com" aria-label="Email address">
+            <button class="field-btn" type="submit">SUBSCRIBE</button>
+            <span style="position:absolute;left:-9999px" aria-hidden="true">
+              <input type="text" name="company" tabindex="-1" autocomplete="off">
+            </span>
+          </form>
+          <div class="fineprint" id="sub-status" role="status" aria-live="polite">A confirmation link arrives first — click it to finish. One click to leave, any time.</div>
+        </div>
+
+        <div class="readnext">
+          <div class="readnext-label">Read next</div>
+          <div class="rn">
+            <div class="rn-chip">PUBLISHED</div>
+            <div>
+              <div class="rn-title"><a href="/articles/what-hardware-runs-which-local-model-december-2026/">What Hardware Runs Which Local Model, December 2026</a></div>
+              <div class="rn-sub">The download size of seven open models, and the cards and machines that hold them.</div>
+            </div>
+          </div>
+          <div class="rn">
+            <div class="rn-chip">PUBLISHED</div>
+            <div>
+              <div class="rn-title"><a href="/articles/which-quantisation-to-download-november-2026/">Which Quantisation to Download, November 2026</a></div>
+              <div class="rn-sub">How far a model can shrink to fit a smaller card, and what quality it loses.</div>
+            </div>
+          </div>
+          <div class="rn">
+            <div class="rn-chip">PUBLISHED</div>
+            <div>
+              <div class="rn-title"><a href="/articles/what-open-weights-mean-september-2026/">What Open Weights Actually Mean, September 2026</a></div>
+              <div class="rn-sub">What each licence lets you do with a model you run at home.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <div>LEARNTHESPEC.COM — AI NEWS AND COMPARISONS, MUNICH</div>
+          <div><a href="/impressum/" style="color:#5C6473">IMPRESSUM</a> &middot; <a href="/privacy/" style="color:#5C6473">PRIVACY</a> &middot; <a href="/contact/" style="color:#5C6473">CONTACT</a></div>
+        </div>
+
+      </div>
+
+      <div class="rail">
+        <div class="ad" style="height: 600px;">
+          <div class="ad-tag">Advertisement</div>
+          <div class="ad-size">300 &times; 600</div>
+          <div class="ad-note">Half-page. Scrolls with the page — not sticky, so it never sits under the menu button.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="anchor" id="anchor">
+    <div class="ad-tag">Advertisement</div>
+    <div class="ad-size">970 &times; 50 anchor — dismissible</div>
+    <div class="anchor-close" id="anchor-close">&#10005;</div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var close = document.getElementById('anchor-close');
+  var anchor = document.getElementById('anchor');
+  if (close && anchor) {
+    close.addEventListener('click', function () { anchor.classList.add('gone'); });
+  }
+
+  var form = document.getElementById('subscribe');
+  if (!form) return;
+  var status = document.getElementById('sub-status');
+  var btn = form.querySelector('button');
+  var idle = status.textContent;
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    status.textContent = 'Sending...';
+    try {
+      var res = await fetch('/api/subscribe', { method: 'POST', body: new FormData(form) });
+      var data = await res.json();
+      status.textContent = data.message || (data.ok ? 'Done.' : 'Something went wrong.');
+      if (data.ok) form.reset();
+    } catch (err) {
+      status.textContent = 'Network problem - try again.';
+    } finally {
+      btn.disabled = false;
+      setTimeout(function () { status.textContent = idle; }, 9000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -4,6 +4,8 @@
   'use strict';
 
   var ARTICLES = [
+    { d: "30 DEC", u: "/articles/best-gpu-for-local-ai-december-2026/", t: "Best GPU for Local AI, December 2026",
+      s: "Best graphics card for local AI and LLMs, December 2026: price per GB of VRAM at one German retailer. NVIDIA GeForce RTX 3060, 5060, 5060 Ti, 5070, 5070 Ti, 5080 and 5090, AMD Radeon RX 7600, 9060 XT, 9070, 9070 GRE, 9070 XT and AI PRO R9700, Intel Arc Pro B60, B65 and B70, RTX PRO 5000 and 6000 Blackwell. Price rises since September, stock, memory bandwidth, board power, 32 GB routes, CUDA, ROCm, Vulkan and SYCL support in Ollama and llama.cpp on Linux and Windows.", c: "20 SOURCES" },
     { d: "27 DEC", u: "/articles/ai-honesty-scores-compared-december-2026/", t: "AI Honesty Scores, Compared, December 2026",
       s: "AI honesty and hallucination scores compared, December 2026: what Anthropic, Meta, Google, OpenAI and Artificial Analysis each publish about whether a model tells the truth. Acting against the constitution and silently using a leaked answer across Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5 and Claude Mythos 5.2; AA-Omniscience v1.1 hallucination scores inside Intelligence Index v5.1.1 for Muse Glimmer 1.5, Qwen4-35B-A3B, Qwen 3.8-27B and Inkling 2 Mini; MASK honesty rate, BioTIER and cyber jailbreak refusal against Kimi K3; Siren AgentDojo prompt-injection attack and benign pass@5; GPT-6 Astra covert underperformance under a safety framing; and sycophancy under patient pushback in Science. Which measures carry a version string and which carry none.", c: "8 SOURCES" },
     { d: "20 DEC", u: "/articles/best-ai-voice-model-december-2026/", t: "Best AI Voice Model, December 2026",
